@@ -1,7 +1,7 @@
 /* CLI 速查工具箱 - 共享样式 (hermes / pve / tailscale) */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f6f8fa; color: #1f2328; padding: 2rem 1rem; line-height: 1.5; }
-.container { max-width: 860px; margin: 0 auto; }
+.container { max-width: 1200px; margin: 0 auto; }
 h1 { font-size: 24px; font-weight: 600; margin-bottom: 0.25rem; }
 .subtitle { font-size: 15px; color: #656d76; margin-bottom: 1.25rem; }
 .search-bar { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 12px; margin-bottom: 1.25rem; }
@@ -9,7 +9,10 @@ h1 { font-size: 24px; font-weight: 600; margin-bottom: 0.25rem; }
 .search-bar input::placeholder { color: #8c959f; }
 .section { margin-bottom: 1.5rem; }
 .section-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #656d76; margin-bottom: 8px; }
-.cmd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px; }
+.cmd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 640px) {
+  .cmd-grid { grid-template-columns: 1fr; }
+}
 .cmd-card { display: flex; align-items: flex-start; gap: 10px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; transition: all 0.15s; cursor: pointer; }
 .cmd-card:hover { border-color: #0969da; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 .cmd-card:active { transform: translateY(0.5px); }
