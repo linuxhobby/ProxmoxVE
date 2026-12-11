@@ -2,7 +2,7 @@
 
 **在线访问：https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**
 
-一组命令速查单页（Cheat Sheet），覆盖 Hermes Agent、Tailscale、Proxmox VE、部署与工具箱四个场景。标签页切换，随时速查。
+一组命令速查单页（Cheat Sheet），覆盖 Hermes Agent、Tailscale、Proxmox VE、部署与工具箱四个场景。标签页切换，随时速查。另收录一份 macOS 初始化脚本。
 
 纯原生 HTML/CSS/JS，零外部依赖，离线可用。
 
@@ -37,6 +37,14 @@ open index.html
 open hermes-command.html
 ```
 
+### macOS 初始化脚本
+
+`mac_setup.sh` 提供 Homebrew、CLI/GUI、Oh My Zsh、chezmoi 与系统设置的一键配置，支持交互菜单、`--dry-run` 和 `--all`。
+
+```
+bash mac_setup.sh --dry-run
+```
+
 ### GitHub Pages 部署
 
 Pages 以 `main` / 根目录为源，访问路径：
@@ -60,6 +68,7 @@ ProxmoxVE/cheatdeck/
 ├── tailscale-command.html      # Tailscale CLI 命令速查
 ├── pve-command.html            # Proxmox VE 命令速查
 ├── vps-command.html            # 部署与工具箱速查
+├── mac_setup.sh                # macOS 初始化脚本（交互菜单 / dry-run）
 ├── assets/
 │   ├── shared.css              # 全站统一样式
 │   ├── shared.js               # 全站渲染/搜索/复制逻辑
