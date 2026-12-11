@@ -52,9 +52,9 @@ check_forward() {
     [ "$(sysctl -n net.ipv4.ip_forward 2>/dev/null || echo 0)" -eq 1 ] && echo -e "${GREEN}[已开启]${NC}" || echo -e "${RED}[未开启]${NC}"
 }
 
-# 检查 root 权限（--help 不需要）
+# 检查 root 权限（--help 与 --mac-setup 不需要）
 case "${1:-}" in
-    -h|--help) ;;
+    -h|--help|--mac-setup) ;;
     *) [[ $EUID -ne 0 ]] && error "请使用 root 权限运行此脚本：sudo bash $0" ;;
 esac
 
@@ -771,6 +771,31 @@ run_upstream_pve_tools() {
     fi
 }
 
+# macOS 初始化：以当前用户运行，避免 Homebrew 在 root 下执行
+run_mac_setup() {
+    local url="${MAC_SETUP_URL:-https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/cheatdeck/mac_setup.sh}"
+    local tmp status
+    tmp="$(mktemp /tmp/mac_setup.XXXXXX.sh)"
+
+    info "正在下载 macOS 初始化脚本：$url"
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$url" -o "$tmp" || { rm -f "$tmp"; error "下载 mac_setup.sh 失败"; }
+    elif command -v wget >/dev/null 2>&1; then
+        wget -q -O "$tmp" "$url" || { rm -f "$tmp"; error "下载 mac_setup.sh 失败"; }
+    else
+        rm -f "$tmp"
+        error "需要 curl 或 wget 才能下载 mac_setup.sh"
+    fi
+
+    if bash "$tmp" "$@"; then
+        rm -f "$tmp"
+    else
+        status=$?
+        rm -f "$tmp"
+        return "$status"
+    fi
+}
+
 # ==============================================================
 #  主菜单 (统一入口)
 # ==============================================================
@@ -780,7 +805,7 @@ main_menu() {
         clear
         echo -e "${BOLD}=====================================================${NC}"
         echo -e "${BOLD}     Linux 工具箱 (唯一入口)     ${NC}"
-        echo -e "${BOLD}  Debian | Tailscale | PVE | 备份 | NAS  ${NC}"
+        echo -e "${BOLD}  Debian | Tailscale | PVE | 备份 | NAS | macOS  ${NC}"
         echo -e "${BOLD}  作者：Linuxhobby   更新：2026/12/11${NC}"
         echo -e "${BOLD}=====================================================${NC}"
         echo ""
@@ -790,9 +815,10 @@ main_menu() {
         echo "4) PVE 完整版工具（在线获取上游 release）"
         echo "5) PVE 配置备份"
         echo "6) 群晖视频缓存清理"
+        echo "7) macOS 初始化（在线获取并运行）"
         echo "0) 退出"
         echo ""
-        read -p "请选择 [1-6/0]: " choice
+        read -p "请选择 [1-7/0]: " choice
 
         case "$choice" in
             1) run_debian_init ;;
@@ -801,6 +827,7 @@ main_menu() {
             4) run_upstream_pve_tools; pause ;;
             5) pve_config_backup; pause ;;
             6) clean_video_cache; pause ;;
+            7) run_mac_setup; pause ;;
             0) echo -e "${GREEN}再见！${NC}"; exit 0 ;;
             *) warn "无效选项，请重新选择"; sleep 1 ;;
         esac
@@ -821,10 +848,11 @@ Linux 工具箱（仓库唯一脚本）
   --pve-tools           在线获取上游 PVE-Tools 完整版（需联网）
   --backup              备份 PVE 配置（供 cron 调用）
   --clean-video-cache   清理群晖视频缓存
+  --mac-setup          运行 macOS 初始化脚本（无需 root，可加 --dry-run / --all）
   -h, --help            显示本说明
 
-所有功能均通过同一个脚本分发；--pve-tools 从上游官方 release 下载，可用
-PVE_TOOLS_DIST_URL 覆盖下载地址。
+所有功能均通过同一个脚本分发；--pve-tools 与 --mac-setup 需联网，下载地址可分别用
+PVE_TOOLS_DIST_URL、MAC_SETUP_URL 覆盖。
 EOF
 }
 
@@ -837,6 +865,7 @@ case "${1:-}" in
     --pve-tools) run_upstream_pve_tools ;;
     --backup) pve_config_backup ;;
     --clean-video-cache) clean_video_cache ;;
+    --mac-setup) run_mac_setup "${@:2}" ;;
     -h|--help) usage ;;
     *) error "未知参数：$1（使用 --help 查看可用模式）" ;;
 esac
