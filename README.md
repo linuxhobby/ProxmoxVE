@@ -7,6 +7,7 @@
 ## 目录
 
 - [仓库结构](#仓库结构)
+- [终端锦囊 CheatDeck](#终端锦囊-cheatdeck)
 - [脚本一键安装](#脚本一键安装)
   - [linux_tools.sh — 整合工具箱](#linux_toolssh--整合工具箱)
   - [debianinstall.sh — Debian 13 初始化](#debianinstallsh--debian-13-初始化)
@@ -28,6 +29,7 @@
 ```text
 ProxmoxVE/
 ├── README.md
+├── cheatdeck/        终端锦囊：Hermes / Tailscale / PVE / VPS 命令速查站（git subtree）
 ├── scripts/          PVE / Debian 安装与运维脚本
 │   ├── linux_tools.sh        整合工具箱（Debian13 + Tailscale + PVE9）
 │   ├── debianinstall.sh       Debian 13 初始化
@@ -59,6 +61,20 @@ ProxmoxVE/
 └── config/           配置片段
     └── pve-sources.list.txt   Debian apt 源
 ```
+
+## 终端锦囊 CheatDeck
+
+CheatDeck 已通过 `git subtree` 合并进本仓库，源码位于 [`cheatdeck/`](cheatdeck/)。它包含 Hermes Agent、Tailscale、PVE、VPS 四张命令速查表，纯静态页面，无构建步骤。
+
+本地预览：
+
+```bash
+cd cheatdeck
+python3 -m http.server 8000
+# 浏览器打开 http://localhost:8000/
+```
+
+线上访问：`https://linuxhobby.github.io/ProxmoxVE/cheatdeck/`（GitHub Pages 以本仓库 `main` / 根目录为源）；原 CheatDeck Pages `https://linuxhobby.github.io/CheatDeck/` 暂作旧地址保留。
 
 ---
 

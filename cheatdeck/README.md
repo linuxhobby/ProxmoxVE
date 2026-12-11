@@ -1,6 +1,8 @@
 # 终端锦囊 · CheatDeck
 
-**在线访问：https://linuxhobby.github.io/CheatDeck/**
+> 源码已合并进 [linuxhobby/ProxmoxVE](https://github.com/linuxhobby/ProxmoxVE) 的 `cheatdeck/` 目录（git subtree），后续请以该目录为源码入口；站点现从本仓库的 GitHub Pages 发布。
+
+**在线访问：https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**
 
 一组命令速查单页（Cheat Sheet），覆盖 Hermes Agent、Tailscale、Proxmox VE、VPS 部署四个场景。标签页切换，随时速查。
 
@@ -13,7 +15,7 @@
 | Hermes Agent | ~170 条 | `hermes-command.html` | CLI 命令 + 对话内斜杠命令，含标签说明与动态路由 |
 | Tailscale | ~76 条 | `tailscale-command.html` | 连接、诊断、Funnel/Serve、Lock、Debug 等全量命令 |
 | PVE | ~257 条 | `pve-command.html` | qm / pct / pvesm / pveum / pveceph / ZFS / HA 等全分类 |
-| VPS 相关 | ~33 条 | `vps-command.html` | linuxhobby/ProxmoxVE 与 xray-v2ray-install 一键部署脚本汇总 |
+| VPS 相关 | ~33 条 | `vps-command.html` | 本仓库脚本与 xray-v2ray-install 一键部署脚本汇总 |
 
 ## 功能特性
 
@@ -39,16 +41,24 @@ open hermes-command.html
 
 ### GitHub Pages 部署
 
-推送到 `main` 分支后即可在线访问：
+站点现从 ProxmoxVE 仓库的 `main` / 根目录发布，访问路径为：
 
 ```
-https://linuxhobby.github.io/CheatDeck/
+https://linuxhobby.github.io/ProxmoxVE/cheatdeck/
+```
+
+原 CheatDeck 仓库的 Pages 地址 `https://linuxhobby.github.io/CheatDeck/` 暂作旧地址保留。
+
+本地预览也可以从 ProxmoxVE 仓库根目录执行：
+
+```
+python3 -m http.server 8000 --directory cheatdeck
 ```
 
 ## 文件结构
 
 ```
-CheatDeck/
+ProxmoxVE/cheatdeck/
 ├── index.html                  # 标签页首页（Hermes / Tailscale / PVE / VPS）
 ├── hermes-command.html         # Hermes Agent 指令速查
 ├── tailscale-command.html      # Tailscale CLI 命令速查
@@ -85,7 +95,7 @@ CheatDeck/
 ## 参考来源
 
 - **Hermes Agent** — [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) 命令注册表
-- **Proxmox VE** — [PVE 官方文档](https://pve.proxmox.com/pve-docs/) · [linuxhobby/ProxmoxVE](https://github.com/linuxhobby/ProxmoxVE)
+- **Proxmox VE** — [PVE 官方文档](https://pve.proxmox.com/pve-docs/) · [本仓库脚本与文档](https://github.com/linuxhobby/ProxmoxVE)
 - **Tailscale** — [Tailscale CLI 文档](https://tailscale.com/kb/1241/tailscale-cli)
 - **VPS 部署** — [linuxhobby/xray-v2ray-install](https://github.com/linuxhobby/xray-v2ray-install)
 
