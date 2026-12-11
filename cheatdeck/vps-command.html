@@ -54,7 +54,6 @@ const data = [
     { cmd: "bash /tmp/linux_tools.sh --pve-tools", desc: "在线获取上游 PVE-Tools 完整版" },
     { cmd: "bash /tmp/linux_tools.sh --backup", desc: "备份 PVE 配置" },
     { cmd: "bash /tmp/linux_tools.sh --clean-video-cache", desc: "清理群晖视频缓存" },
-    { cmd: "bash /tmp/linux_tools.sh --mac-setup", desc: "运行 macOS 初始化脚本（交互菜单）" },
   ]},
 
   // ========== cron 自动备份 ==========
@@ -67,13 +66,6 @@ const data = [
   { cat: "🌐 上游完整版工具", items: [
     { cmd: "PVE_TOOLS_DIST_URL=<地址> bash /tmp/linux_tools.sh --pve-tools", desc: "用自定义地址下载上游 PVE-Tools.sh" },
     { cmd: "https://github.com/PVE-Tools/PVE-Tools-9/releases/latest/download/PVE-Tools.sh", desc: "默认上游 release 地址（GPL-3.0-only）" },
-  ]},
-
-  // ========== macOS 初始化 ==========
-  { cat: "🍎 macOS 初始化", items: [
-    { cmd: "bash /tmp/linux_tools.sh --mac-setup --dry-run", desc: "预览模式，不执行任何更改" },
-    { cmd: "bash /tmp/linux_tools.sh --mac-setup --all", desc: "直接全量执行" },
-    { cmd: "MAC_SETUP_URL=<地址> bash /tmp/linux_tools.sh --mac-setup", desc: "自定义脚本下载地址" },
   ]},
 
   // ========== Xray / V2Ray 代理部署 ==========
@@ -101,8 +93,7 @@ const data = [
     { label: "联网", desc: "--pve-tools 需联网下载上游 PVE-Tools 完整版" },
     { label: "备份", desc: "--backup 生成 /var/lib/vz/dump/pve-config-YYYYMMDD.tar.gz，日志 /var/log/pve-backup.log，保留 30 天" },
     { label: "NAS 缓存", desc: "--clean-video-cache 针对群晖 /volume*/@video* 目录，每个目录间隔 30 秒" },
-    { label: "模式", desc: "Debian、Tailscale、PVE、BBR、备份、缓存清理与 macOS 初始化由 scripts/linux_tools.sh 统一分发" },
-    { label: "macOS", desc: "--mac-setup 在 macOS 上以当前用户运行，不需要 root；支持 --dry-run / --all，可用 MAC_SETUP_URL 覆盖下载地址" },
+    { label: "模式", desc: "Debian、Tailscale、PVE、BBR、备份与缓存清理由 scripts/linux_tools.sh 统一分发" },
     { label: "系统要求", desc: "Xray 脚本支持 Debian 12/13、Ubuntu 25/26；架构 x86_64 / aarch64 / armv8l / armv7l" },
     { label: "端口", desc: "80/tcp、443/tcp、443/udp 必须可用（脚本自动配置防火墙放行）" },
     { label: "域名", desc: "只有 REALITY 系协议免域名，其余 7 种协议需已解析到本机的域名（脚本用 dig 校验）" },

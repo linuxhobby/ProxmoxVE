@@ -26,7 +26,7 @@ ProxmoxVE/
 
 ## 唯一工具箱
 
-> 除 `--mac-setup` 外需 root 权限；`--pve-tools`、`--mac-setup` 需联网。
+> root 权限；`--pve-tools` 需联网。
 
 [`scripts/linux_tools.sh`](scripts/linux_tools.sh) 按模式分发：
 
@@ -40,7 +40,6 @@ ProxmoxVE/
 | `--pve-tools` | 在线获取上游 PVE-Tools 完整版 |
 | `--backup` | 备份 PVE 配置（供 cron 调用） |
 | `--clean-video-cache` | 清理群晖视频缓存 |
-| `--mac-setup` | 运行 macOS 初始化脚本（无需 root） |
 | `--help` | 查看模式说明 |
 
 主入口：
@@ -55,19 +54,12 @@ wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/Prox
 bash /tmp/linux_tools.sh --debian
 bash /tmp/linux_tools.sh --tailscale
 bash /tmp/linux_tools.sh --pve-tools
-bash /tmp/linux_tools.sh --mac-setup --dry-run
 ```
 
 `--pve-tools` 下载地址（`PVE_TOOLS_DIST_URL` 可覆盖，GPL-3.0-only）：
 
 ```
 https://github.com/PVE-Tools/PVE-Tools-9/releases/latest/download/PVE-Tools.sh
-```
-
-`--mac-setup` 下载地址（`MAC_SETUP_URL` 可覆盖）：
-
-```
-https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/cheatdeck/mac_setup.sh
 ```
 
 cron 自动备份：
