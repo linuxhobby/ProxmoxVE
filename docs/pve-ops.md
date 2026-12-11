@@ -1,6 +1,6 @@
 # PVE 运维与配置备份
 
-> 由 README 中「PVE Tools 自动化脚本」「虚拟机安装和配置」「PVE 配置备份与恢复」章节合并而来。可一键复制的命令见 [VPS 部署速查](../cheatdeck/vps-command.html)。
+> 由 README 中「PVE Tools 自动化脚本」「虚拟机安装和配置」「PVE 配置备份与恢复」章节合并而来。可一键复制的命令见 [部署与工具箱速查](../cheatdeck/vps-command.html)。
 
 ## PVE Tools 自动化脚本
 

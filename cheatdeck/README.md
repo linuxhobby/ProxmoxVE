@@ -2,7 +2,7 @@
 
 **在线访问：https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**
 
-一组命令速查单页（Cheat Sheet），覆盖 Hermes Agent、Tailscale、Proxmox VE、VPS 部署、Linux 工具箱五个场景。标签页切换，随时速查。
+一组命令速查单页（Cheat Sheet），覆盖 Hermes Agent、Tailscale、Proxmox VE、部署与工具箱四个场景。标签页切换，随时速查。
 
 纯原生 HTML/CSS/JS，零外部依赖，离线可用。
 
@@ -13,8 +13,7 @@
 | Hermes Agent | ~170 条 | `hermes-command.html` | CLI 命令 + 对话内斜杠命令，含标签说明与动态路由 |
 | Tailscale | ~76 条 | `tailscale-command.html` | 连接、诊断、Funnel/Serve、Lock、Debug 等全量命令 |
 | PVE | ~257 条 | `pve-command.html` | qm / pct / pvesm / pveum / pveceph / ZFS / HA 等全分类 |
-| VPS 相关 | ~33 条 | `vps-command.html` | 本仓库脚本与 xray-v2ray-install 一键部署脚本汇总 |
-| Linux 工具箱 | ~20 条 | `linux-tools-command.html` | 唯一脚本入口、模式参数、cron 与注意事项 |
+| 部署与工具箱 | ~22 条 | `vps-command.html` | 唯一脚本入口、模式、cron、Xray/V2Ray、PVE 运维与注意事项 |
 
 ## 功能特性
 
@@ -56,12 +55,11 @@ python3 -m http.server 8000 --directory cheatdeck
 
 ```
 ProxmoxVE/cheatdeck/
-├── index.html                  # 标签页首页（Hermes / Tailscale / PVE / VPS / 工具箱）
+├── index.html                  # 标签页首页（Hermes / Tailscale / PVE / 部署与工具箱）
 ├── hermes-command.html         # Hermes Agent 指令速查
 ├── tailscale-command.html      # Tailscale CLI 命令速查
 ├── pve-command.html            # Proxmox VE 命令速查
-├── vps-command.html            # VPS 部署速查
-├── linux-tools-command.html    # Linux 工具箱：入口、模式与用法
+├── vps-command.html            # 部署与工具箱速查
 ├── assets/
 │   ├── shared.css              # 全站统一样式
 │   ├── shared.js               # 全站渲染/搜索/复制逻辑
