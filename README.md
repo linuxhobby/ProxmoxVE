@@ -5,7 +5,7 @@
 ```text
 ProxmoxVE/
 ├── README.md
-├── cheatdeck/                 终端锦囊：Hermes / Tailscale / PVE / VPS 命令速查站
+├── cheatdeck/                 终端锦囊：Hermes / Tailscale / PVE / VPS / 工具箱命令速查站
 ├── docs/                      运维文档
 │   ├── pve-ops.md             PVE 运维、订阅弹窗、配置备份与恢复
 │   ├── debian-docker.md       Debian 13 换源、Docker 安装、compose 用法
@@ -72,7 +72,7 @@ wget -q -O /usr/local/bin/linux_tools.sh https://raw.githubusercontent.com/linux
 0 3 * * 4 /usr/local/bin/linux_tools.sh --backup
 ```
 
-完整可复制命令：[VPS 部署速查](cheatdeck/vps-command.html)。
+入口与模式说明：[Linux 工具箱速查](cheatdeck/linux-tools-command.html)；部署命令：[VPS 部署速查](cheatdeck/vps-command.html)。
 
 ## 文档索引
 

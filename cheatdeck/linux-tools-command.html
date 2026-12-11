@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<title>Linux 工具箱速查</title>
+<link rel="stylesheet" href="assets/shared.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Linux 工具箱速查</h1>
+  <p class="subtitle">唯一脚本入口 · 模式参数 · cron 用法 · 点击命令一键复制</p>
+
+  <div class="search-bar">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color:#8c959f;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="搜索模式或说明（例如 backup、tailscale、cron）..." id="search" oninput="filter()" />
+  </div>
+
+  <div class="legend">💡 唯一入口：`scripts/linux_tools.sh`。点击任意命令卡片即可复制完整命令，实时搜索按模式与说明过滤。</div>
+
+  <div id="content"></div>
+
+  <footer>
+    <div class="footer-left">
+      <span>© 2026 <a href="https://github.com/linuxhobby" target="_blank">LINUXHOBBY</a></span>
+      <span>最后更新：2026 年 12 月</span>
+    </div>
+    <div class="footer-right">
+      <span><a href="https://github.com/linuxhobby/ProxmoxVE" target="_blank">ProxmoxVE 仓库</a></span>
+      <span><a href="https://github.com/PVE-Tools/PVE-Tools-9" target="_blank">PVE-Tools 上游</a></span>
+    </div>
+  </footer>
+</div>
+
+<div id="toast" class="copy-toast">已复制到剪贴板</div>
+
+<script>
+const data = [
+  { cat: "🚪 入口与安装", items: [
+    { cmd: "wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && bash /tmp/linux_tools.sh", desc: "下载唯一工具箱并打开整合主菜单" },
+    { cmd: "bash /tmp/linux_tools.sh --help", desc: "查看全部模式说明" },
+    { cmd: "wget -q -O /usr/local/bin/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && chmod +x /usr/local/bin/linux_tools.sh", desc: "安装到 /usr/local/bin，供 cron 调用" },
+  ]},
+
+  { cat: "🧩 模式速查", items: [
+    { cmd: "bash /tmp/linux_tools.sh", desc: "整合主菜单（6 项）" },
+    { cmd: "bash /tmp/linux_tools.sh --debian", desc: "Debian 13 初始化菜单" },
+    { cmd: "bash /tmp/linux_tools.sh --tailscale", desc: "Tailscale 高级管理菜单" },
+    { cmd: "bash /tmp/linux_tools.sh --pve", desc: "PVE 9.0 精简工具菜单" },
+    { cmd: "bash /tmp/linux_tools.sh --bbr", desc: "开启 BBR" },
+    { cmd: "bash /tmp/linux_tools.sh --pve-tools", desc: "在线获取上游 PVE-Tools 完整版" },
+    { cmd: "bash /tmp/linux_tools.sh --backup", desc: "备份 PVE 配置" },
+    { cmd: "bash /tmp/linux_tools.sh --clean-video-cache", desc: "清理群晖视频缓存" },
+    { cmd: "bash /tmp/linux_tools.sh --help", desc: "显示模式说明" },
+  ]},
+
+  { cat: "⏱ cron 自动备份", items: [
+    { cmd: "crontab -e  # 添加：0 3 * * 4 /usr/local/bin/linux_tools.sh --backup", desc: "每周四凌晨 3 点自动备份 PVE 配置" },
+    { cmd: "bash /usr/local/bin/linux_tools.sh --backup", desc: "立即执行一次配置备份" },
+  ]},
+
+  { cat: "🌐 上游完整版工具", items: [
+    { cmd: "PVE_TOOLS_DIST_URL=<地址> bash /tmp/linux_tools.sh --pve-tools", desc: "用自定义地址下载上游 PVE-Tools.sh" },
+    { cmd: "https://github.com/PVE-Tools/PVE-Tools-9/releases/latest/download/PVE-Tools.sh", desc: "默认上游 release 地址（GPL-3.0-only）" },
+  ]},
+
+  { cat: "⚠️ 使用须知", type: "info", items: [
+    { label: "权限", desc: "全部模式需 root 运行（su - 或 sudo）" },
+    { label: "联网", desc: "--pve-tools 需联网下载上游 PVE-Tools 完整版" },
+    { label: "备份", desc: "--backup 生成 /var/lib/vz/dump/pve-config-YYYYMMDD.tar.gz，日志 /var/log/pve-backup.log，保留 30 天" },
+    { label: "NAS 缓存", desc: "--clean-video-cache 针对群晖 /volume*/@video* 目录，每个目录间隔 30 秒" },
+    { label: "模式", desc: "Debian、Tailscale、PVE、BBR、备份与缓存清理由 scripts/linux_tools.sh 统一分发" },
+  ]},
+];
+</script>
+<script src="assets/shared.js"></script>
+</body>
+</html>
