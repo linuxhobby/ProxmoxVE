@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<title>Hermes Agent 指令速查</title>
+<link rel="stylesheet" href="assets/shared.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Hermes Agent 指令速查</h1>
+  <p class="subtitle">CLI 命令 + 完整斜杠命令清单 · 点击命令一键复制 · 实时搜索过滤</p>
+
+  <div class="search-bar">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="color:#8c959f;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="搜索命令或描述（例如 model、sessions、/help）..." id="search" oninput="filter()" />
+  </div>
+
+  <div class="legend">💡 提示：点击命令卡片即可复制。CLI 命令推荐加入 shell alias；斜杠命令在对话中输入。按 <span>/</span> 聚焦搜索框。</div>
+
+  <div id="content"></div>
+
+  <footer>
+    <div class="footer-left">
+      <span>© 2026 <a href="https://github.com/linuxhobby" target="_blank">LINUXHOBBY</a></span>
+      <span>最后更新：2026 年 11 月</span>
+    </div>
+    <div class="footer-right">
+      <span><a href="https://github.com/linuxhobby/CheatDeck" target="_blank">GitHub 仓库</a></span>
+      <span><a href="https://github.com/NousResearch/hermes-agent" target="_blank">Hermes Agent 官方 GitHub</a> · <a href="https://hermes-agent.nousresearch.com/docs/" target="_blank">官方文档</a></span>
+    </div>
+  </footer>
+</div>
+
+<div id="toast" class="copy-toast">已复制到剪贴板</div>
+
+<script>
+const data = [
+  // ========== CLI 启动与对话 ==========
+  { cat: "🚀 启动与对话 (CLI)", items: [
+    { cmd: "hermes", desc: "启动交互式对话（默认恢复最近会话）" },
+    { cmd: "hermes -c \"帮我写一个 Python 脚本\"", desc: "一次性任务模式，执行后自动退出" },
+    { cmd: "hermes -z \"prompt\"", desc: "One-shot 纯净模式，仅输出最终响应（适合脚本/管道）" },
+    { cmd: "hermes --tui", desc: "启动现代 TUI 界面（推荐）" },
+    { cmd: "hermes --cli", desc: "强制使用经典 REPL" },
+    { cmd: "hermes --model deepseek-reasoner", desc: "本次使用指定模型（覆盖默认）" },
+    { cmd: "hermes --provider openrouter --model anthropic/claude-sonnet-4", desc: "指定 provider + model 启动" },
+    { cmd: "hermes --workspace ~/project", desc: "以指定目录为工作上下文启动" },
+    { cmd: "hermes --yolo", desc: "跳过全部危险操作确认（慎用！）" },
+    { cmd: "hermes --fresh", desc: "全新会话，不加载历史上下文" },
+    { cmd: "hermes --private", desc: "隐私模式（不保存本次对话到数据库）" },
+    { cmd: "hermes --skills github,devops", desc: "预加载指定技能启动" },
+  ]},
+
+  // ========== 会话管理 ==========
+  { cat: "💬 会话管理", items: [
+    { cmd: "hermes sessions list", desc: "列出最近会话（支持搜索过滤）" },
+    { cmd: "hermes sessions browse", desc: "交互式会话浏览器（推荐日常使用）" },
+    { cmd: "hermes sessions rename <id> \"新标题\"", desc: "为会话设置/修改标题" },
+    { cmd: "hermes sessions export <id> --format md", desc: "导出会话为 Markdown / JSONL" },
+    { cmd: "hermes sessions delete <id>", desc: "删除指定会话" },
+    { cmd: "hermes sessions prune --older-than 30d", desc: "清理 30 天前的旧会话" },
+    { cmd: "hermes sessions stats", desc: "查看会话存储统计信息" },
+    { cmd: "hermes chat --query \"快速问题\"", desc: "chat 子命令单次查询（旧式）" },
+  ]},
+
+  // ========== 模型管理 ==========
+  { cat: "🧠 模型管理", items: [
+    { cmd: "hermes model", desc: "交互式选择默认模型和 provider（推荐）" },
+    { cmd: "hermes model list", desc: "列出所有已配置模型" },
+    { cmd: "hermes model current", desc: "查看当前默认模型" },
+    { cmd: "hermes model use <model>", desc: "切换默认模型" },
+    { cmd: "hermes model test <model>", desc: "测试模型连通性" },
+    { cmd: "hermes model benchmark", desc: "对所有已配置模型跑基准测试（对比速度/质量/价格）" },
+    { cmd: "hermes model pricing", desc: "查看模型价格信息" },
+    { cmd: "hermes fallback list", desc: "查看 fallback provider 链" },
+    { cmd: "hermes fallback add", desc: "添加 fallback provider" },
+  ]},
+
+  // ========== 工具与技能 ==========
+  { cat: "🛠️ 工具与技能", items: [
+    { cmd: "hermes skills list", desc: "列出已安装技能" },
+    { cmd: "hermes skills search <关键词>", desc: "搜索可安装的技能" },
+    { cmd: "hermes skills browse", desc: "浏览技能市场（分页）" },
+    { cmd: "hermes skills install <name>", desc: "从 Hub 安装技能（如 nousresearch/xxx）" },
+    { cmd: "hermes skills update", desc: "更新所有已安装的 Hub 技能" },
+    { cmd: "hermes skills config", desc: "交互式启用/禁用技能" },
+    { cmd: "hermes tools list", desc: "列出所有工具及启用状态（按平台）" },
+    { cmd: "hermes tools enable web", desc: "启用某个工具集" },
+    { cmd: "hermes tools disable video_gen --permanent", desc: "禁用工具（加 --permanent 写入配置）" },
+    { cmd: "hermes bundles list", desc: "列出技能 bundle（可作为 /bundle 名使用）" },
+    { cmd: "hermes plugins list", desc: "列出已安装插件" },
+    { cmd: "hermes curator status", desc: "查看后台技能维护状态" },
+  ]},
+
+  // ========== 配置与设置 ==========
+  { cat: "⚙️ 配置与设置", items: [
+    { cmd: "hermes setup", desc: "重新运行完整配置向导（改 Key / 模型时推荐）" },
+    { cmd: "hermes setup --models-only", desc: "仅重新配置模型" },
+    { cmd: "hermes setup --keys-only", desc: "仅重新配置 API Keys" },
+    { cmd: "hermes setup --reset", desc: "重置配置（谨慎！）" },
+    { cmd: "hermes config show", desc: "查看当前配置" },
+    { cmd: "hermes config edit", desc: "用 $EDITOR 编辑 config.yaml" },
+    { cmd: "hermes config set model.provider xiaomi", desc: "快速设置单个配置项" },
+    { cmd: "hermes config check", desc: "检查配置缺失或过时项" },
+    { cmd: "hermes postinstall", desc: "安装非 Python 依赖（node、浏览器、ripgrep、ffmpeg）" },
+  ]},
+
+  // ========== 诊断与状态 ==========
+  { cat: "🔍 诊断与状态", items: [
+    { cmd: "hermes doctor", desc: "完整系统诊断（配置、依赖、模型连通性）" },
+    { cmd: "hermes doctor --fix", desc: "尝试自动修复可修复的问题" },
+    { cmd: "hermes doctor --models", desc: "仅检查模型连接" },
+    { cmd: "hermes status", desc: "查看各组件状态" },
+    { cmd: "hermes status --deep", desc: "深度检查（较耗时）" },
+    { cmd: "hermes logs -f", desc: "实时跟踪 agent.log（类似 tail -f）" },
+    { cmd: "hermes logs errors --since 1h", desc: "查看最近 1 小时错误日志" },
+    { cmd: "hermes debug share", desc: "打包日志+系统信息上传并生成分享链接（支持用）" },
+    { cmd: "hermes dump", desc: "导出完整 setup 摘要用于调试" },
+    { cmd: "hermes prompt-size", desc: "显示系统提示词 + 工具 schema 的字节占用" },
+  ]},
+
+  // ========== 网关、Cron 与多平台 ==========
+  { cat: "📡 网关、Cron 与集成", items: [
+    { cmd: "hermes gateway status", desc: "查看消息网关状态" },
+    { cmd: "hermes gateway setup", desc: "配置 Telegram / Discord / WhatsApp 等平台" },
+    { cmd: "hermes gateway start", desc: "启动网关后台服务" },
+    { cmd: "hermes gateway run", desc: "前台运行网关（Docker/WSL 推荐）" },
+    { cmd: "hermes cron list", desc: "列出所有定时任务" },
+    { cmd: "hermes cron create", desc: "创建定时任务（自然语言描述）" },
+    { cmd: "hermes cron run <name>", desc: "立即手动触发某个 cron 任务" },
+    { cmd: "hermes cron logs", desc: "查看定时任务日志" },
+    { cmd: "hermes portal info", desc: "查看 Nous Portal 连接与 Tool Gateway 状态" },
+    { cmd: "hermes dashboard", desc: "启动 Web UI 仪表盘（默认 9119 端口）" },
+    { cmd: "hermes kanban list", desc: "查看多 profile 协作看板" },
+  ]},
+
+  // ========== 备份、迁移与维护 ==========
+  { cat: "🗄️ 备份、迁移与维护", items: [
+    { cmd: "hermes backup", desc: "完整备份 ~/.hermes（配置、技能、会话、状态）" },
+    { cmd: "hermes backup --quick", desc: "快速快照（仅关键状态文件）" },
+    { cmd: "hermes import ~/backup.zip", desc: "从备份恢复" },
+    { cmd: "hermes update", desc: "更新 Hermes Agent 到最新版" },
+    { cmd: "hermes update --check", desc: "仅检查是否有更新" },
+    { cmd: "hermes claw migrate", desc: "从 OpenClaw 迁移数据/配置" },
+    { cmd: "hermes migrate", desc: "迁移旧版配置或已退役模型设置" },
+    { cmd: "hermes uninstall", desc: "卸载 Hermes（谨慎）" },
+  ]},
+
+  // ========== 记忆、MCP 与高级 ==========
+  { cat: "🧩 记忆、MCP 与高级", items: [
+    { cmd: "hermes memory setup", desc: "配置外部记忆提供者（honcho 等）" },
+    { cmd: "hermes memory status", desc: "查看当前记忆提供者状态" },
+    { cmd: "hermes mcp list", desc: "列出 MCP 服务器" },
+    { cmd: "hermes mcp add <server>", desc: "添加 MCP 服务器" },
+    { cmd: "hermes profile list", desc: "列出多 profile（隔离实例）" },
+    { cmd: "hermes profile create work", desc: "创建新 profile" },
+    { cmd: "hermes --worktree", desc: "在隔离 git worktree 中运行（并行 agent）" },
+    { cmd: "hermes completion zsh", desc: "生成 shell 补全脚本（bash/zsh/fish）" },
+    { cmd: "hermes insights 7", desc: "查看最近 7 天使用洞察与 token 统计" },
+  ]},
+
+  // ========== 斜杠命令 · 标签说明 ==========
+  { cat: "🏷️ 斜杠命令 · 标签说明 (Surface Tags)", type: "info", items: [
+    { label: "CLI", desc: "仅限终端（Terminal only）" },
+    { label: "CHAT", desc: "仅限聊天/消息界面（Messaging only）" },
+    { label: "CFG", desc: "受配置限制 / 条件触发（Config-gated / Conditional）" },
+    { label: "无标签", desc: "同时适用于 CLI + Chat" },
+  ]},
+
+  // ========== 会话与流程管理 ==========
+  { cat: "🔄 会话与流程管理 (SESSION / FLOW)", items: [
+    { cmd: "/start", desc: "平台启动 Ping 测试" },
+    { cmd: "/new", desc: "开启新会话（同 /reset）" },
+    { cmd: "/topic", desc: "Telegram 私聊话题管理" },
+    { cmd: "/clear", desc: "清屏并开启新会话" },
+    { cmd: "/redraw", desc: "强制重绘 UI 界面" },
+    { cmd: "/history", desc: "显示历史对话记录" },
+    { cmd: "/save", desc: "保存当前对话" },
+    { cmd: "/retry", desc: "重新发送上一条消息" },
+    { cmd: "/prompt", desc: "在 $EDITOR 中撰写提示词（同 /compose）" },
+    { cmd: "/undo", desc: "回退/删除上一步交互" },
+    { cmd: "/title", desc: "设置会话标题" },
+    { cmd: "/handoff", desc: "将会话转移至聊天应用" },
+    { cmd: "/branch", desc: "分叉/克隆当前会话（同 /fork）" },
+    { cmd: "/compress", desc: "压缩并总结上下文（同 /compact）" },
+    { cmd: "/rollback", desc: "列出或恢复检查点（回滚）" },
+    { cmd: "/snapshot", desc: "状态快照（同 /snap）" },
+    { cmd: "/stop", desc: "强行终止/中断正在运行的任务" },
+    { cmd: "/approve", desc: "允许/批准等待中的命令" },
+    { cmd: "/deny", desc: "拒绝等待中的命令" },
+    { cmd: "/background", desc: "独立的后台运行（同 /bg 或 /btw）" },
+    { cmd: "/agents", desc: "查看活跃的智能体/任务（同 /tasks）" },
+    { cmd: "/journey", desc: "学习时间线/历程（同 /learning）" },
+    { cmd: "/queue", desc: "将下一个提示词加入队列（同 /q）" },
+    { cmd: "/steer", desc: "在运行途中进行微调/干预引导" },
+    { cmd: "/goal", desc: "持久化目标循环" },
+    { cmd: "/moa", desc: "一键调用混合智能体（Mixture of Agents）" },
+    { cmd: "/subgoal", desc: "添加子目标标准" },
+    { cmd: "/status", desc: "查看当前会话/模型/上下文状态" },
+    { cmd: "/sethome", desc: "设置交付/输出主目录（同 /set-home）" },
+    { cmd: "/resume", desc: "恢复指定的命名会话" },
+    { cmd: "/sessions", desc: "浏览所有会话或进行界面切换（TUI /switch）" },
+  ]},
+
+  // ========== 配置管理 ==========
+  { cat: "⚙️ 配置管理 (CONFIG)", items: [
+    { cmd: "/config", desc: "显示当前配置" },
+    { cmd: "/model", desc: "切换模型或供应商" },
+    { cmd: "/codex-runtime", desc: "Codex 应用服务器（同 /codex_runtime）" },
+    { cmd: "/personality", desc: "设置智能体的性格/人设" },
+    { cmd: "/statusbar", desc: "切换状态栏显示（同 /sb）" },
+    { cmd: "/timestamps", desc: "显示消息时间戳（同 /ts）" },
+    { cmd: "/verbose", desc: "开启工具运行的详细进度模式" },
+    { cmd: "/footer", desc: "页脚元数据设置" },
+    { cmd: "/yolo", desc: "开启 YOLO 模式（跳过所有人工批准直接运行）" },
+    { cmd: "/reasoning", desc: "推理控制（调整思考工作量与显示）" },
+    { cmd: "/fast", desc: "开启高优先级/快速模式" },
+    { cmd: "/skin", desc: "更换显示主题" },
+    { cmd: "/indicator", desc: "修改忙碌状态指示器的样式" },
+    { cmd: "/voice", desc: "语音/文本转语音（TTS）模式" },
+    { cmd: "/busy", desc: "在运行中途输入行为" },
+  ]},
+
+  // ========== 工具与技能 ==========
+  { cat: "🧰 工具与技能 (TOOLS / SKILLS)", items: [
+    { cmd: "/tools", desc: "启用或禁用工具" },
+    { cmd: "/toolsets", desc: "列出所有工具集" },
+    { cmd: "/skills", desc: "管理或审批技能" },
+    { cmd: "/memory", desc: "审批写入内存的数据" },
+    { cmd: "/bundles", desc: "技能包别名管理" },
+    { cmd: "/pet", desc: "Petdex 吉祥物管理" },
+    { cmd: "/hatch", desc: "孵化/生成宠物（同 /generate-pet）" },
+    { cmd: "/learn", desc: "创建可复用的技能" },
+    { cmd: "/cron", desc: "定时任务（Cron 任务）" },
+    { cmd: "/suggestions", desc: "自动化建议与构想（同 /suggest）" },
+    { cmd: "/blueprint", desc: "自动化模板/蓝图（同 /bp）" },
+    { cmd: "/curator", desc: "技能维护与馆藏管理" },
+    { cmd: "/kanban", desc: "团队协作看板" },
+    { cmd: "/reload", desc: "重新加载 .env 环境变量文件" },
+    { cmd: "/reload-mcp", desc: "重新加载 MCP（同 /reload_mcp）" },
+    { cmd: "/reload-skills", desc: "重新扫描/重新加载技能（同 /reload_skills）" },
+    { cmd: "/browser", desc: "挂载 CDP 浏览器（Chrome 开发者协议）" },
+    { cmd: "/plugins", desc: "查看插件状态" },
+  ]},
+
+  // ========== 信息与退出 ==========
+  { cat: "ℹ️ 信息与退出 (INFO / EXIT)", items: [
+    { cmd: "/whoami", desc: "查看当前斜杠命令的访问权限级别" },
+    { cmd: "/profile", desc: "查看当前激活的配置文件/主页位置" },
+    { cmd: "/commands", desc: "分页显示所有命令列表" },
+    { cmd: "/help", desc: "获取命令帮助信息" },
+    { cmd: "/restart", desc: "重启网关" },
+    { cmd: "/usage", desc: "查看使用量统计（Token、花费、额度限制）" },
+    { cmd: "/credits", desc: "查看 Nous 积分/余额" },
+    { cmd: "/billing", desc: "终端计费信息" },
+    { cmd: "/insights", desc: "使用情况分析与洞察" },
+    { cmd: "/platforms", desc: "查看网关/平台状态（同 /gateway）" },
+    { cmd: "/platform", desc: "暂停或恢复适配器" },
+    { cmd: "/copy", desc: "复制助手的回复内容" },
+    { cmd: "/paste", desc: "从剪贴板粘贴图片" },
+    { cmd: "/image", desc: "附加图片路径" },
+    { cmd: "/update", desc: "升级/更新 Hermes 系统" },
+    { cmd: "/version", desc: "查看版本信息（同 /v）" },
+    { cmd: "/debug", desc: "上传调试/错误报告" },
+    { cmd: "/quit", desc: "退出终端（同 /exit）" },
+  ]},
+
+  // ========== 动态路由说明 ==========
+  { cat: "🔀 动态路由说明 (DYNAMIC ROUTES)", type: "info", items: [
+    { label: "技能命令", desc: "已安装的技能会自动暴露为 /<技能名> 的命令形式（例如 /plan）" },
+    { label: "自定义路由", desc: "技能包（Bundles）、插件（plugins）和快捷命令可添加环境特定的自定义路由" },
+    { label: "说明", desc: "上述列表未逐一列出动态命令，取决于你具体安装了什么以及如何配置" },
+  ]},
+];
+</script>
+<script src="assets/shared.js"></script>
+</body>
+</html>
