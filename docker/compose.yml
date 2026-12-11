@@ -1,0 +1,48 @@
+services:
+  tailscale:
+    profiles: ["tailscale"]
+    container_name: tailscale
+    hostname: tailscaledocker           # 根据实际主机名称修改
+    image: tailscale/tailscale:latest
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    volumes:
+      - /dev/net/tun:/dev/net/tun
+      - ./data:/var/lib/tailscale
+    environment:
+      - TS_AUTH_KEY=tskey-auth-kB9Bg6wTRL-9kkkk23QgsU7XCZu3eYK           # 示例 key，必须替换
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_EXTRA_ARGS=--advertise-exit-node --advertise-routes=192.168.0.0/16 --accept-routes=true # 一般不建议用 --accept-dns=true
+
+  newsnow:
+    profiles: ["newsnow"]
+    image: ghcr.io/ourongxing/newsnow:latest
+    container_name: newsnow
+    restart: unless-stopped
+    ports:
+      - '4444:4444'
+    volumes:
+      - newsnow_data:/usr/app/.data
+    environment:
+      - HOST=0.0.0.0
+      - PORT=4444
+      - NODE_ENV=production
+      - G_CLIENT_ID=
+      - G_CLIENT_SECRET=
+      - JWT_SECRET=
+      - INIT_TABLE=true
+      - ENABLE_CACHE=true
+      - PRODUCTHUNT_API_TOKEN=
+
+  dosgame:
+    profiles: ["dosgame"]
+    container_name: dosgame
+    image: oldiy/dosgame-web-docker:latest
+    ports:
+      - 9262:262
+    restart: always
+
+volumes:
+  newsnow_data:
+    name: newsnow_data

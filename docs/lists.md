@@ -109,3 +109,44 @@ wn.pos.baidu.com
 entry.baidu.com
 # end
 ```
+
+---
+
+## 广告拦截域名
+
+> 由原 `adblock/adblock-hosts.txt` 与 `adblock/adblock-list.txt` 合并去重；统一保存为纯域名清单。需要 hosts 格式时用 `sed 's/^/127.0.0.1 /' domains.txt` 生成。原 hosts 文件中被注释的 `acs.youku.com` 不在清单内。
+
+```text
+# Apple
+appldnld.apple.com
+swscan.apple.com
+swdist.apple.com
+swdownload.apple.com
+swcdn.apple.com
+updates-http.cdn-apple.com
+updates.cdn-apple.com
+gdmf.apple.com
+xp.apple.com
+mesu.apple.com
+
+# 优酷
+ad.youku.com
+log.youku.com
+adm.youku.com
+atm.youku.com
+fvid.atm.youku.com
+html.atm.youku.com
+valb.atm.youku.com
+valf.atm.youku.com
+valo.atm.youku.com
+valp.atm.youku.com
+lstat.youku.com
+speed.lstat.youku.com
+urchin.lstat.youku.com
+stat.youku.com
+static.lstat.youku.com
+valc.atm.youku.com
+vid.atm.youku.com
+walp.atm.youku.com
+4366ga.com
+```

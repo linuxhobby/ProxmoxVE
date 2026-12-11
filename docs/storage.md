@@ -215,3 +215,23 @@ systemctl restart proxmox-backup-proxy
 | PBS Datastore 创建失败 | 子目录不存在 | 先手动创建 `pbs-datastore` |
 | 重启后挂载丢失 | 缺少 `_netdev` | 检查 fstab 中 `_netdev` 是否存在 |
 | NFS 挂载超时 | 网络/防火墙 | 检查 `timeo`/`retrans` 与联通性 |
+
+---
+
+## 群晖 DSM 虚拟机导入与套件源
+
+```text
+
+qm importdisk 900 /var/lib/vz/template/iso/DS918-701-42962.img local-lvm
+
+在套件中心 - 设置 - 套件来源中，添加「矿神 SPK」源，地址分别是：
+
+DSM6：https://spk.imnks.com/，还需要在「常规」-「信任层级」中选中「任何发行者」
+DSM7：https://spk7.imnks.com/
+
+
+
+qm importdisk 900 /var/lib/vz/template/iso/DS918-701-42962-test.img local-lvm
+```
+
+清理群晖视频缓存可使用 [`scripts/delete-video-cache.sh`](../scripts/delete-video-cache.sh)。

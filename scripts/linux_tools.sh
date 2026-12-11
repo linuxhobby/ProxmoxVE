@@ -28,7 +28,7 @@ error()   { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
 log()     { echo -e "${GREEN}[$(date +'%H:%M:%S')]${NC} $1"; }
 
 # 通用暂停（供各子菜单使用）
-pause() { echo ""; read -p "按下回车键继续..." ; }
+pause() { echo ""; read -r -p "按下回车键继续..." || true; }
 
 # 依赖检查
 command_exists() { command -v "$1" >/dev/null 2>&1; }
@@ -53,8 +53,11 @@ check_forward() {
     [ "$(sysctl -n net.ipv4.ip_forward 2>/dev/null || echo 0)" -eq 1 ] && echo -e "${GREEN}[已开启]${NC}" || echo -e "${RED}[未开启]${NC}"
 }
 
-# 检查 root 权限（整合脚本入口）
-[[ $EUID -ne 0 ]] && error "请使用 root 权限运行此脚本：sudo bash $0"
+# 检查 root 权限（--help 不需要）
+case "${1:-}" in
+    -h|--help) ;;
+    *) [[ $EUID -ne 0 ]] && error "请使用 root 权限运行此脚本：sudo bash $0" ;;
+esac
 
 # ==============================================================
 #  模块 1: Debian 13 初始化 (改编自 debianinstall.sh)
@@ -714,5 +717,29 @@ main_menu() {
     done
 }
 
-# 启动主菜单
-main_menu
+usage() {
+    cat <<'EOF'
+Linux 工具箱（整合版）
+
+用法：bash linux_tools.sh [模式]
+
+  (无参数)      打开整合主菜单
+  --debian      Debian 13 初始化菜单
+  --tailscale   Tailscale 高级管理菜单
+  --pve         PVE 9.0 精简工具菜单
+  --bbr         开启 BBR
+  -h, --help    显示本说明
+
+兼容入口 debianinstall.sh / install_tailscale.sh / openbbr.sh 会下载本脚本并进入对应模式。
+EOF
+}
+
+case "${1:-}" in
+    "") main_menu ;;
+    --debian|--debian-init) run_debian_init ;;
+    --tailscale) run_tailscale_menu ;;
+    --pve) run_pve_menu ;;
+    --bbr) enable_bbr ;;
+    -h|--help) usage ;;
+    *) error "未知参数：$1（使用 --help 查看可用模式）" ;;
+esac
