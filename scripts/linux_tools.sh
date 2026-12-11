@@ -1,13 +1,12 @@
 #!/bin/bash
 # ==============================================================
 #  Linux Tools 整合脚本
-#  功能整合：Debian 13 初始化 + Tailscale 高级管理 + PVE 9.0 精简工具
+#  唯一工具箱：Debian 初始化 / Tailscale / PVE 精简工具 / BBR / 配置备份 / NAS 缓存清理
 #  作者：MARCO CHAN
-#  更新：2026/04/08
-#  基于原脚本整合：
-#    - debianinstall.sh (Debian 13 一键初始化)
-#    - install_tailscale.sh (Tailscale 高级管理)
-#    - pve-tools2.sh (PVE 9.0 精简工具)
+#  更新：2026/12/11
+#  历史来源（已合并，不再单独维护）：
+#    - debianinstall.sh、install_tailscale.sh、pve-tools2.sh
+#    - pve-backup.sh、delete-video-cache.sh
 # ==============================================================
 
 set -e
@@ -688,6 +687,91 @@ run_pve_menu() {
 }
 
 # ==============================================================
+#  已合并的独立功能
+# ==============================================================
+
+# 原 scripts/pve-backup.sh：供 cron 调用的 PVE 配置备份
+pve_config_backup() {
+    local backup_dir="/var/lib/vz/dump/"
+    local keep_days=30
+    local log_file="/var/log/pve-backup.log"
+    local date_tag filename
+    date_tag=$(date +%Y%m%d)
+    filename="pve-config-${date_tag}.tar.gz"
+
+    mkdir -p "$backup_dir"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] 开始备份..." >> "$log_file"
+    if tar czf "${backup_dir}/${filename}" \
+        /etc/pve \
+        /etc/network/interfaces \
+        /etc/hosts \
+        /etc/hostname \
+        /etc/fstab \
+        /etc/ssh \
+        /root 2>> "$log_file"; then
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] 备份成功：${filename}" >> "$log_file"
+        success "备份成功：${backup_dir}/${filename}"
+    else
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] 备份失败！" >> "$log_file"
+        rm -f "${backup_dir}/${filename}"
+        error "备份失败，请检查 $log_file"
+    fi
+    find "$backup_dir" -name "pve-config-*.tar.gz" -mtime +${keep_days} -delete
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] 已清理 ${keep_days} 天前的旧备份" >> "$log_file"
+}
+
+# 原 scripts/delete-video-cache.sh：群晖视频缓存清理
+clean_video_cache() {
+    local paths=(
+        /volume4/@video_web /volume4/@video
+        /volume3/@video_web /volume3/@video
+        /volume2/@video_web /volume2/@video
+        /volume1/@video_web /volume1/@video
+    )
+    local dir
+    for dir in "${paths[@]}"; do
+        echo "------------------------------------"
+        echo "正在处理目录: $dir"
+        if [ -d "$dir" ]; then
+            echo "目录存在，开始清理..."
+            /bin/rm -rf "$dir"/*
+            echo "清理完成: $dir"
+        else
+            echo "目录不存在，跳过: $dir"
+        fi
+        echo "等待 30 秒后继续..."
+        sleep 30
+    done
+    echo "所有任务执行完成"
+}
+
+# 原 scripts/pve-tools.sh：不再 vendored，运行时获取上游官方 release
+# 上游 Mapleawaa/PVE-Tools-9，GPL-3.0-only
+run_upstream_pve_tools() {
+    local url="${PVE_TOOLS_DIST_URL:-https://github.com/PVE-Tools/PVE-Tools-9/releases/latest/download/PVE-Tools.sh}"
+    local tmp status
+    tmp="$(mktemp /tmp/pve-tools.XXXXXX.sh)"
+
+    info "正在下载上游 PVE-Tools 完整版：$url"
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$url" -o "$tmp" || { rm -f "$tmp"; error "下载上游 PVE-Tools 失败"; }
+    elif command -v wget >/dev/null 2>&1; then
+        wget -q -O "$tmp" "$url" || { rm -f "$tmp"; error "下载上游 PVE-Tools 失败"; }
+    else
+        rm -f "$tmp"
+        error "需要 curl 或 wget 才能下载上游 PVE-Tools"
+    fi
+
+    if bash "$tmp"; then
+        rm -f "$tmp"
+    else
+        status=$?
+        rm -f "$tmp"
+        return "$status"
+    fi
+}
+
+# ==============================================================
 #  主菜单 (统一入口)
 # ==============================================================
 
@@ -695,22 +779,28 @@ main_menu() {
     while true; do
         clear
         echo -e "${BOLD}=====================================================${NC}"
-        echo -e "${BOLD}     Linux 工具箱 (整合版)     ${NC}"
-        echo -e "${BOLD}  Debian初始化 | Tailscale管理 | PVE工具  ${NC}"
-        echo -e "${BOLD}  作者：Linuxhobby   更新：2026/06/05${NC}"
+        echo -e "${BOLD}     Linux 工具箱 (唯一入口)     ${NC}"
+        echo -e "${BOLD}  Debian | Tailscale | PVE | 备份 | NAS  ${NC}"
+        echo -e "${BOLD}  作者：Linuxhobby   更新：2026/12/11${NC}"
         echo -e "${BOLD}=====================================================${NC}"
         echo ""
         echo "1) Debian 13 一键初始化"
         echo "2) Tailscale 高级管理"
         echo "3) PVE 9.0 精简工具"
+        echo "4) PVE 完整版工具（在线获取上游 release）"
+        echo "5) PVE 配置备份"
+        echo "6) 群晖视频缓存清理"
         echo "0) 退出"
         echo ""
-        read -p "请选择 [1-3/0]: " choice
+        read -p "请选择 [1-6/0]: " choice
 
         case "$choice" in
             1) run_debian_init ;;
             2) run_tailscale_menu ;;
             3) run_pve_menu ;;
+            4) run_upstream_pve_tools; pause ;;
+            5) pve_config_backup; pause ;;
+            6) clean_video_cache; pause ;;
             0) echo -e "${GREEN}再见！${NC}"; exit 0 ;;
             *) warn "无效选项，请重新选择"; sleep 1 ;;
         esac
@@ -719,18 +809,22 @@ main_menu() {
 
 usage() {
     cat <<'EOF'
-Linux 工具箱（整合版）
+Linux 工具箱（仓库唯一脚本）
 
 用法：bash linux_tools.sh [模式]
 
-  (无参数)      打开整合主菜单
-  --debian      Debian 13 初始化菜单
-  --tailscale   Tailscale 高级管理菜单
-  --pve         PVE 9.0 精简工具菜单
-  --bbr         开启 BBR
-  -h, --help    显示本说明
+  (无参数)              打开整合主菜单
+  --debian              Debian 13 初始化菜单
+  --tailscale           Tailscale 高级管理菜单
+  --pve                 PVE 9.0 精简工具菜单
+  --bbr                 开启 BBR
+  --pve-tools           在线获取上游 PVE-Tools 完整版（需联网）
+  --backup              备份 PVE 配置（供 cron 调用）
+  --clean-video-cache   清理群晖视频缓存
+  -h, --help            显示本说明
 
-兼容入口 debianinstall.sh / install_tailscale.sh / openbbr.sh 会下载本脚本并进入对应模式。
+所有功能均通过同一个脚本分发；--pve-tools 从上游官方 release 下载，可用
+PVE_TOOLS_DIST_URL 覆盖下载地址。
 EOF
 }
 
@@ -740,6 +834,9 @@ case "${1:-}" in
     --tailscale) run_tailscale_menu ;;
     --pve) run_pve_menu ;;
     --bbr) enable_bbr ;;
+    --pve-tools) run_upstream_pve_tools ;;
+    --backup) pve_config_backup ;;
+    --clean-video-cache) clean_video_cache ;;
     -h|--help) usage ;;
     *) error "未知参数：$1（使用 --help 查看可用模式）" ;;
 esac

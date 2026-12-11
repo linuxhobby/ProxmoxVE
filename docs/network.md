@@ -287,4 +287,4 @@ tar -zxvf out.bin
 
 - CLI 速查：[CheatDeck Tailscale 速查](../cheatdeck/tailscale-command.html)
 - Docker 部署：[`docker/compose.yml`](../docker/compose.yml) 的 `tailscale` profile
-- 交互管理：`linux_tools.sh --tailscale`，兼容入口为 [`network/install_tailscale.sh`](../network/install_tailscale.sh)
+- 交互管理：[唯一工具箱](../scripts/linux_tools.sh) 的 `--tailscale` 模式

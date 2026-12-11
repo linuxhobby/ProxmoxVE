@@ -45,15 +45,15 @@ const data = [
 
   // ========== VPS 初始化 ==========
   { cat: "🚀 VPS 初始化 (Debian)", items: [
-    { cmd: "wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && bash /tmp/linux_tools.sh", desc: "整合工具箱唯一主入口：Debian 13 初始化 + Tailscale 管理 + PVE 9.0 工具，支持 --debian / --tailscale / --bbr 模式" },
-    { cmd: "wget -q -O /tmp/debianinstall.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/debianinstall.sh && bash /tmp/debianinstall.sh", desc: "Debian 13 初始化兼容入口：下载整合工具箱并进入 --debian 模式" },
-    { cmd: "wget -q -O /tmp/install_tailscale.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/network/install_tailscale.sh && bash /tmp/install_tailscale.sh", desc: "Tailscale 管理兼容入口：下载整合工具箱并进入 --tailscale 模式" },
-    { cmd: "wget -q -O /tmp/openbbr.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/openbbr.sh && bash /tmp/openbbr.sh", desc: "BBR 加速兼容入口：调用整合工具箱的 --bbr 模式" },
+    { cmd: "wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && bash /tmp/linux_tools.sh", desc: "唯一工具箱主入口：Debian / Tailscale / PVE / 备份 / NAS 缓存清理，支持模式参数" },
+    { cmd: "wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && bash /tmp/linux_tools.sh --debian", desc: "Debian 13 初始化：进入唯一工具箱的 --debian 模式" },
+    { cmd: "wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && bash /tmp/linux_tools.sh --tailscale", desc: "Tailscale 高级管理：进入唯一工具箱的 --tailscale 模式" },
+    { cmd: "wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && bash /tmp/linux_tools.sh --bbr", desc: "开启 BBR：调用唯一工具箱的 --bbr 模式" },
   ]},
 
   // ========== PVE 9.0 工具 ==========
   { cat: "🖥 PVE 9.0 运维", items: [
-    { cmd: "wget -q -O /tmp/pve-tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/pve-tools.sh && bash /tmp/pve-tools.sh", desc: "PVE 9.0 工具箱：换源、删订阅弹窗、内核管理、硬件直通、NVIDIA GPU、邮件通知" },
+    { cmd: "wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && bash /tmp/linux_tools.sh --pve-tools", desc: "在线获取上游 PVE-Tools 完整版（GPL-3.0-only，需联网）" },
     { cmd: "wget -q -O /root/pve_source.tar.gz 'http://szrq.hkfree.work/pve-source/pve_source.tar.gz' && tar zxvf /root/pve_source.tar.gz && /root/./pve_source", desc: "PVE 换源脚本（第三方地址，非官方源，需谨慎）" },
     { cmd: "cp /usr/share/perl5/PVE/APLInfo.pm /usr/share/perl5/PVE/APLInfo.pm_back && sed -i 's|http://download.proxmox.com|https://mirrors.tuna.tsinghua.edu.cn/proxmox|g' /usr/share/perl5/PVE/APLInfo.pm", desc: "CT 模板源换为清华镜像" },
     { cmd: "sed -Ezi.bak \"s/(Ext.Msg.show\\(\\{\\s+title: gettext\\('No valid sub)/void\\(\\{ \\/\\/\\1/g\" /usr/share/javascript/proxmox-widget-toolkit/proxmoxlib.js && systemctl restart pveproxy.service", desc: "关闭 PVE 订阅弹窗" },
@@ -62,8 +62,8 @@ const data = [
 
   // ========== PVE 备份与恢复 ==========
   { cat: "🗄 PVE 配置备份与恢复", items: [
-    { cmd: "wget -q -O /usr/local/bin/pve-backup.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/pve-backup.sh && chmod +x /usr/local/bin/pve-backup.sh", desc: "下载 PVE 配置备份脚本到 /usr/local/bin" },
-    { cmd: "crontab -e  # 添加：0 3 * * 4 /usr/local/bin/pve-backup.sh", desc: "每周四凌晨 3 点自动备份 PVE 配置" },
+    { cmd: "wget -q -O /usr/local/bin/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && chmod +x /usr/local/bin/linux_tools.sh", desc: "把唯一工具箱安装到 /usr/local/bin，供 cron 调用" },
+    { cmd: "crontab -e  # 添加：0 3 * * 4 /usr/local/bin/linux_tools.sh --backup", desc: "每周四凌晨 3 点自动备份 PVE 配置" },
     { cmd: "恢复流程：解压备份 → 核对 /etc/network/interfaces 网卡名（先不重启）→ 重启 pve-cluster / pvedaemon / pveproxy → 重启 ssh → reboot", desc: "PVE 配置恢复五步流程" },
   ]},
 

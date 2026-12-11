@@ -234,4 +234,4 @@ DSM7：https://spk7.imnks.com/
 qm importdisk 900 /var/lib/vz/template/iso/DS918-701-42962-test.img local-lvm
 ```
 
-清理群晖视频缓存可使用 [`scripts/delete-video-cache.sh`](../scripts/delete-video-cache.sh)。
+清理群晖视频缓存可使用 [唯一工具箱](../scripts/linux_tools.sh) 的 `--clean-video-cache` 模式；该模式针对群晖 `/volume*/@video*` 目录。

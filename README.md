@@ -2,13 +2,13 @@
 
 > 最后更新：2026/12/11
 
-内容已按用途收敛到四个位置：[`cheatdeck/`](cheatdeck/) 是在线命令速查站，[`docs/`](docs/) 是合并后的运维文档，[`scripts/`](scripts/) 与 [`network/install_tailscale.sh`](network/install_tailscale.sh) 是一键脚本，[`docker/compose.yml`](docker/compose.yml) 是统一的容器定义。
+内容已按用途收敛到四个位置：[`cheatdeck/`](cheatdeck/) 是在线命令速查站，[`docs/`](docs/) 是合并后的运维文档，[`scripts/linux_tools.sh`](scripts/linux_tools.sh) 是仓库唯一的脚本工具箱，[`docker/compose.yml`](docker/compose.yml) 是统一的容器定义。
 
 ## 目录
 
 - [仓库结构](#仓库结构)
 - [终端锦囊 CheatDeck](#终端锦囊-cheatdeck)
-- [脚本入口](#脚本入口)
+- [唯一工具箱](#唯一工具箱)
 - [文档索引](#文档索引)
 - [容器部署](#容器部署)
 
@@ -25,14 +25,7 @@ ProxmoxVE/
 │   ├── network.md             ImmortalWrt、防火墙、路由器、Tailscale 入口
 │   └── lists.md               PassWall 名单与广告拦截域名
 ├── scripts/
-│   ├── linux_tools.sh         唯一整合工具箱（Debian + Tailscale + PVE）
-│   ├── debianinstall.sh       兼容入口 → --debian
-│   ├── openbbr.sh             兼容入口 → --bbr
-│   ├── pve-tools.sh           第三方 vendored 完整版 PVE 工具
-│   ├── pve-backup.sh          PVE 配置备份
-│   └── delete-video-cache.sh  群晖视频缓存清理
-├── network/
-│   └── install_tailscale.sh   兼容入口 → --tailscale
+│   └── linux_tools.sh         唯一脚本工具箱，全部功能按模式分发
 └── docker/
     └── compose.yml            Tailscale / NewsNow / DOS 游戏（profiles）
 ```
@@ -43,11 +36,11 @@ CheatDeck 已通过 `git subtree` 合并进本仓库，源码位于 [`cheatdeck/
 
 线上访问：**https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**（GitHub Pages 以 `main` / 根目录为源）；原独立 CheatDeck 仓库及其 Pages 已删除。本地预览和子项目说明见 [`cheatdeck/README.md`](cheatdeck/README.md)。
 
-## 脚本入口
+## 唯一工具箱
 
-> 需要 root 权限；兼容入口通过 `curl` 或 `wget` 下载整合工具箱，再进入对应模式。
+> 需要 root 权限；`--pve-tools` 还需要联网。
 
-[`scripts/linux_tools.sh`](scripts/linux_tools.sh) 是唯一的整合工具箱，支持：
+`scripts/linux_tools.sh` 是仓库里唯一的脚本。原先的 Debian 初始化、Tailscale 管理、BBR、PVE 精简工具、PVE 配置备份、群晖缓存清理全部合并为模式：
 
 | 模式 | 作用 |
 |---|---|
@@ -56,6 +49,9 @@ CheatDeck 已通过 `git subtree` 合并进本仓库，源码位于 [`cheatdeck/
 | `--tailscale` | Tailscale 高级管理菜单 |
 | `--pve` | PVE 9.0 精简工具菜单 |
 | `--bbr` | 开启 BBR |
+| `--pve-tools` | 在线获取上游 PVE-Tools 完整版 |
+| `--backup` | 备份 PVE 配置（供 cron 调用） |
+| `--clean-video-cache` | 清理群晖视频缓存 |
 | `--help` | 查看模式说明 |
 
 主入口：
@@ -64,21 +60,33 @@ CheatDeck 已通过 `git subtree` 合并进本仓库，源码位于 [`cheatdeck/
 wget -q -O /tmp/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && bash /tmp/linux_tools.sh
 ```
 
-为保持旧的一键安装命令有效，以下路径继续保留为兼容入口，不再各自维护一套重复逻辑：
+所有功能都通过同一个 raw URL 下载，再追加模式参数，例如：
 
-| 兼容入口 | 对应模式 |
-|---|---|
-| [`scripts/debianinstall.sh`](https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/debianinstall.sh) | `--debian` |
-| [`network/install_tailscale.sh`](https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/network/install_tailscale.sh) | `--tailscale` |
-| [`scripts/openbbr.sh`](https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/openbbr.sh) | `--bbr` |
+```bash
+bash /tmp/linux_tools.sh --debian
+bash /tmp/linux_tools.sh --tailscale
+bash /tmp/linux_tools.sh --pve-tools
+```
 
-按用途保持独立的脚本：
+旧的一键脚本路径已删除，请统一改用上面的模式参数；完整可复制命令见 [VPS 部署速查](cheatdeck/vps-command.html)。
 
-- [`scripts/pve-tools.sh`](scripts/pve-tools.sh)：上游 `Mapleawaa/PVE-Tools-9` 的完整版工具，自更新指向上游，不并入整合脚本。
-- [`scripts/pve-backup.sh`](scripts/pve-backup.sh)：供 cron 调用的 PVE 配置备份。
-- [`scripts/delete-video-cache.sh`](scripts/delete-video-cache.sh)：群晖视频缓存清理。
+`--pve-tools` 会下载上游 `Mapleawaa/PVE-Tools-9` 的官方 release（GPL-3.0-only）：
 
-可一键复制的完整命令见 [VPS 部署速查](cheatdeck/vps-command.html)。
+```
+https://github.com/PVE-Tools/PVE-Tools-9/releases/latest/download/PVE-Tools.sh
+```
+
+本仓库不再保存 7556 行 vendored 副本；可用 `PVE_TOOLS_DIST_URL` 覆盖下载地址。
+
+cron 自动备份也使用同一个工具箱：
+
+```bash
+wget -q -O /usr/local/bin/linux_tools.sh https://raw.githubusercontent.com/linuxhobby/ProxmoxVE/main/scripts/linux_tools.sh && chmod +x /usr/local/bin/linux_tools.sh
+```
+
+```text
+0 3 * * 4 /usr/local/bin/linux_tools.sh --backup
+```
 
 ## 文档索引
 

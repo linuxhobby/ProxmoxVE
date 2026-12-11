@@ -44,14 +44,14 @@ sed -Ezi.bak \
 
 ## PVE 配置备份
 
-把 [`scripts/pve-backup.sh`](../scripts/pve-backup.sh) 放到 `/usr/local/bin/`，再添加 cron 任务（每周四凌晨 3 点）：
+把 [唯一工具箱](../scripts/linux_tools.sh) 放到 `/usr/local/bin/linux_tools.sh`，再添加 cron 任务（每周四凌晨 3 点，使用 `--backup` 模式）：
 
 ```bash
 crontab -e
 ```
 
 ```text
-0 3 * * 4 /usr/local/bin/pve-backup.sh
+0 3 * * 4 /usr/local/bin/linux_tools.sh --backup
 ```
 
 ## PVE 配置恢复
@@ -59,7 +59,7 @@ crontab -e
 1. 解压备份：
 
 ```bash
-tar xzf pve-config-20261212.tar.gz -C /   # 备份文件名由 pve-backup.sh 生成，按实际日期修改
+tar xzf pve-config-20261212.tar.gz -C /   # 文件名由工具箱 --backup 模式生成，按实际日期修改
 ```
 
 2. 恢复网络配置（重要：先不要重启），确认 `/etc/network/interfaces` 中的网卡名适配新机器：
