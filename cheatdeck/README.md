@@ -1,7 +1,5 @@
 # 终端锦囊 · CheatDeck
 
-> 源码已合并进 [linuxhobby/ProxmoxVE](https://github.com/linuxhobby/ProxmoxVE) 的 `cheatdeck/` 目录（git subtree），后续请以该目录为源码入口；站点现从本仓库的 GitHub Pages 发布。
-
 **在线访问：https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**
 
 一组命令速查单页（Cheat Sheet），覆盖 Hermes Agent、Tailscale、Proxmox VE、VPS 部署四个场景。标签页切换，随时速查。
@@ -41,15 +39,13 @@ open hermes-command.html
 
 ### GitHub Pages 部署
 
-站点现从 ProxmoxVE 仓库的 `main` / 根目录发布，访问路径为：
+Pages 以 `main` / 根目录为源，访问路径：
 
 ```
 https://linuxhobby.github.io/ProxmoxVE/cheatdeck/
 ```
 
-原独立 CheatDeck 仓库及其 Pages 已删除，本仓库的 `cheatdeck/` 是唯一源码与发布入口。
-
-本地预览也可以从 ProxmoxVE 仓库根目录执行：
+本地预览：
 
 ```
 python3 -m http.server 8000 --directory cheatdeck
