@@ -47,7 +47,7 @@ open hermes-command.html
 https://linuxhobby.github.io/ProxmoxVE/cheatdeck/
 ```
 
-原 CheatDeck 仓库的 Pages 地址 `https://linuxhobby.github.io/CheatDeck/` 暂作旧地址保留。
+原独立 CheatDeck 仓库及其 Pages 已删除，本仓库的 `cheatdeck/` 是唯一源码与发布入口。
 
 本地预览也可以从 ProxmoxVE 仓库根目录执行：
 

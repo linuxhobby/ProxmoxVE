@@ -41,7 +41,7 @@ ProxmoxVE/
 
 CheatDeck 已通过 `git subtree` 合并进本仓库，源码位于 [`cheatdeck/`](cheatdeck/)，包含 Hermes Agent、Tailscale、PVE、VPS 四张命令速查表。
 
-线上访问：**https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**（GitHub Pages 以 `main` / 根目录为源）；原 CheatDeck Pages `https://linuxhobby.github.io/CheatDeck/` 暂作旧地址保留。本地预览和子项目说明见 [`cheatdeck/README.md`](cheatdeck/README.md)。
+线上访问：**https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**（GitHub Pages 以 `main` / 根目录为源）；原独立 CheatDeck 仓库及其 Pages 已删除。本地预览和子项目说明见 [`cheatdeck/README.md`](cheatdeck/README.md)。
 
 ## 脚本入口
 
