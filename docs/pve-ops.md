@@ -59,7 +59,7 @@ crontab -e
 1. 解压备份：
 
 ```bash
-tar xzf pveconfig-20261212.tar.gz -C /   # 根据实际文件名修改
+tar xzf pve-config-20261212.tar.gz -C /   # 备份文件名由 pve-backup.sh 生成，按实际日期修改
 ```
 
 2. 恢复网络配置（重要：先不要重启），确认 `/etc/network/interfaces` 中的网卡名适配新机器：
