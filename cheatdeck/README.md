@@ -69,8 +69,6 @@ ProxmoxVE/cheatdeck/
 │   ├── shared.js               # 全站渲染/搜索/复制逻辑
 │   ├── logo.svg                # 主 logo（终端 + 四色标签）
 │   └── favicon.svg             # 简化版 favicon
-├── Hermes Agent 指令速查.md     # Hermes Agent Markdown 源文档
-├── Tailscale CLI Reference.md  # Tailscale Markdown 源文档
 └── README.md
 ```
 
