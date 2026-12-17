@@ -31,7 +31,7 @@
 <body>
 <div class="container">
   <h1>WorkBuddy for Linux 官方下载</h1>
-  <p class="subtitle">x64 安装包 · 点击按钮直接下载 · 直链由官方更新接口实时提供</p>
+  <p class="subtitle">x64 安装包 · 点击按钮下载 · 点击直链复制 · 地址由官方更新接口实时提供</p>
   <p class="status" id="status">正在从官方更新接口获取最新安装包…</p>
 
   <div class="section">
@@ -43,6 +43,7 @@
     <div class="section-title">使用须知</div>
     <div class="info-box">
       <div class="info-item"><span class="info-label">下载</span><span class="info-text">按钮指向官方 CDN 直链，响应为二进制类型，点击即开始下载；跨源时 download 属性由 Content-Type 兜底。</span></div>
+      <div class="info-item"><span class="info-label">复制链接</span><span class="info-text">点击卡片内的安装包直链即可复制完整地址，可用于 wget / curl 或转到其他设备下载。</span></div>
       <div class="info-item"><span class="info-label">校验</span><span class="info-text">点击卡片内的 sha256sum 命令可复制，在下载目录执行可校验安装包完整性。</span></div>
       <div class="info-item"><span class="info-label">版本</span><span class="info-text">安装包直链会随版本变动，页面不保存固定地址；每次加载都从 https://www.workbuddy.cn/v2/update?platform=... 获取最新版本号、直链与 SHA256，接口不可用时不显示下载按钮。</span></div>
       <div class="info-item"><span class="info-label">架构</span><span class="info-text">linux-x64；deb 适用于 Debian / Ubuntu，rpm 适用于 Fedora / RHEL / openSUSE。</span></div>
@@ -107,6 +108,7 @@ function render() {
       <div class="dl-head">${esc(r.label)} · ${esc(r.ext.toUpperCase())}</div>
       <a class="dl-btn" href="${esc(r.url)}" download="${esc(file)}">⬇ 下载 ${esc(r.ext.toUpperCase())} 安装包</a>
       <div class="dl-meta">版本 ${esc(r.version)} · linux-x64</div>
+      <div class="dl-meta clickable" title="点击复制安装包直链" data-copy="${esc(r.url)}">${esc(r.url)}</div>
       <div class="dl-meta">SHA256 ${esc(r.sha256)}</div>
       <div class="dl-meta clickable" title="点击复制校验命令" data-copy="${esc(check)}">${esc(check)}</div>
     </div>`;
