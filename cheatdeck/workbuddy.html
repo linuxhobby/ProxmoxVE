@@ -52,6 +52,7 @@
       <div class="info-item"><span class="info-label">复制链接</span><span class="info-text">安装包直链在卡片底部，点击右侧「复制」按钮（或直接点击链接文字）即可复制完整地址，可用于 wget / curl 或转到其他设备下载。</span></div>
       <div class="info-item"><span class="info-label">校验</span><span class="info-text">点击卡片内的 sha256sum 命令可复制，在下载目录执行可校验安装包完整性。</span></div>
       <div class="info-item"><span class="info-label">版本</span><span class="info-text">安装包直链会随版本变动，页面不保存固定地址；每次加载都从 https://www.workbuddy.cn/v2/update?platform=... 获取最新版本号、直链与 SHA256，接口不可用时不显示下载按钮。</span></div>
+      <div class="info-item"><span class="info-label">更新日期</span><span class="info-text">取自接口的 timestamp，按北京时间（UTC+8）换算为日期，随版本一同更新，不写死在页面中。</span></div>
       <div class="info-item"><span class="info-label">架构</span><span class="info-text">linux-x64；deb 适用于 Debian / Ubuntu，rpm 适用于 Fedora / RHEL / openSUSE。</span></div>
     </div>
   </div>
@@ -72,9 +73,14 @@
 
 <script>
 const releases = [
-  { platform: 'workbuddy-linux-x64-deb', label: 'Debian / Ubuntu', ext: 'deb', version: '', url: '', sha256: '' },
-  { platform: 'workbuddy-linux-x64-rpm', label: 'Fedora / RHEL / openSUSE', ext: 'rpm', version: '', url: '', sha256: '' }
+  { platform: 'workbuddy-linux-x64-deb', label: 'Debian / Ubuntu', ext: 'deb', version: '', url: '', sha256: '', timestamp: '' },
+  { platform: 'workbuddy-linux-x64-rpm', label: 'Fedora / RHEL / openSUSE', ext: 'rpm', version: '', url: '', sha256: '', timestamp: '' }
 ];
+
+// 接口 timestamp 为 Unix 秒，按北京时间（UTC+8）换算为 YYYY-MM-DD
+function updateDate(ts) {
+  return ts ? new Date((ts + 8 * 3600) * 1000).toISOString().slice(0, 10) : '';
+}
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -110,10 +116,11 @@ function render() {
     </div>`;
     const file = r.url.split('/').pop();
     const check = `echo "${r.sha256}  ${file}" | sha256sum -c -`;
+    const when = updateDate(r.timestamp);
     return `<div class="dl-card">
       <div class="dl-head">${esc(r.label)} · ${esc(r.ext.toUpperCase())}</div>
       <a class="dl-btn" href="${esc(r.url)}" download="${esc(file)}">⬇ 下载 ${esc(r.ext.toUpperCase())} 安装包</a>
-      <div class="dl-meta">版本 ${esc(r.version)} · linux-x64</div>
+      <div class="dl-meta">版本 ${esc(r.version)}${when ? ' · 更新于 ' + esc(when) + '（北京时间）' : ''} · linux-x64</div>
       <div class="dl-meta">SHA256 ${esc(r.sha256)}</div>
       <div class="dl-meta clickable" title="点击复制校验命令" data-copy="${esc(check)}">${esc(check)}</div>
       <div class="dl-url">
@@ -140,13 +147,16 @@ async function syncLatest() {
       r.version = j.version;
       r.url = j.url;
       r.sha256 = j.sha256hash;
+      r.timestamp = Number.isFinite(j.timestamp) && j.timestamp > 0 ? j.timestamp : '';
       ok++;
     } catch (e) { /* 接口不可用时保持无直链状态 */ }
   }
   render();
   const status = document.getElementById('status');
+  const date = updateDate(releases[0].timestamp);
+  const suffix = date ? ' · 更新于 ' + date + '（北京时间）' : '';
   if (ok === releases.length) {
-    status.textContent = '已获取官方最新版本：' + releases[0].version;
+    status.textContent = '已获取官方最新版本：' + releases[0].version + suffix;
   } else if (ok > 0) {
     status.textContent = '已获取 ' + ok + '/' + releases.length + ' 个平台的最新版本，其余请刷新页面重试';
   } else {
