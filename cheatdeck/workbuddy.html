@@ -12,6 +12,7 @@
   .dl-head { font-size: 15px; font-weight: 600; }
   .dl-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #0969da; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 9px 14px; border-radius: 6px; }
   .dl-btn:hover { background: #0860c4; }
+  .dl-btn.disabled { background: #8c959f; cursor: default; }
   .dl-meta { font-size: 12px; color: #656d76; overflow-wrap: anywhere; font-family: 'SFMono-Regular', Consolas, ui-monospace, monospace; }
   .dl-meta.clickable { cursor: pointer; user-select: all; }
   .dl-meta.clickable:hover { text-decoration: underline; color: #0969da; }
@@ -21,6 +22,7 @@
     .dl-card:hover { border-color: #58a6ff; }
     .dl-btn { background: #1f6feb; }
     .dl-btn:hover { background: #388bfd; }
+    .dl-btn.disabled { background: #484f58; }
     .dl-meta, .status { color: #8b949e; }
     .dl-meta.clickable:hover { color: #58a6ff; }
   }
@@ -29,8 +31,8 @@
 <body>
 <div class="container">
   <h1>WorkBuddy for Linux 官方下载</h1>
-  <p class="subtitle">x64 安装包 · 点击按钮直接下载 · 联网时自动同步官方最新版本</p>
-  <p class="status" id="status">当前版本 5.11.8.45417984（离线可用，联网时核对官方更新接口）</p>
+  <p class="subtitle">x64 安装包 · 点击按钮直接下载 · 直链由官方更新接口实时提供</p>
+  <p class="status" id="status">正在从官方更新接口获取最新安装包…</p>
 
   <div class="section">
     <div class="section-title">安装包</div>
@@ -42,7 +44,7 @@
     <div class="info-box">
       <div class="info-item"><span class="info-label">下载</span><span class="info-text">按钮指向官方 CDN 直链，响应为二进制类型，点击即开始下载；跨源时 download 属性由 Content-Type 兜底。</span></div>
       <div class="info-item"><span class="info-label">校验</span><span class="info-text">点击卡片内的 sha256sum 命令可复制，在下载目录执行可校验安装包完整性。</span></div>
-      <div class="info-item"><span class="info-label">版本</span><span class="info-text">页面加载时请求 https://www.workbuddy.cn/v2/update?platform=... 获取最新版本号、直链与 SHA256；请求失败则使用内置版本。</span></div>
+      <div class="info-item"><span class="info-label">版本</span><span class="info-text">安装包直链会随版本变动，页面不保存固定地址；每次加载都从 https://www.workbuddy.cn/v2/update?platform=... 获取最新版本号、直链与 SHA256，接口不可用时不显示下载按钮。</span></div>
       <div class="info-item"><span class="info-label">架构</span><span class="info-text">linux-x64；deb 适用于 Debian / Ubuntu，rpm 适用于 Fedora / RHEL / openSUSE。</span></div>
     </div>
   </div>
@@ -63,18 +65,8 @@
 
 <script>
 const releases = [
-  {
-    platform: 'workbuddy-linux-x64-deb', label: 'Debian / Ubuntu', ext: 'deb',
-    version: '5.11.8.45417984',
-    url: 'https://download.codebuddy.cn/workbuddy/saas/linux-x64-deb/WorkBuddy-linux-x64-deb-5.11.8.45417984-2cb2a2cb.deb',
-    sha256: '916d1a8e08f33b0b6376d6fe99d30fe3e15ba680a03f7ebe50237ee8d7576a22'
-  },
-  {
-    platform: 'workbuddy-linux-x64-rpm', label: 'Fedora / RHEL / openSUSE', ext: 'rpm',
-    version: '5.11.8.45417984',
-    url: 'https://download.codebuddy.cn/workbuddy/saas/linux-x64-rpm/WorkBuddy-linux-x64-rpm-5.11.8.45417984-2cb2a2cb.rpm',
-    sha256: '476eed93a1db87ce70096e8ae80e4c0189ebd8ab75a331cb07b3dccaf6e01b4b'
-  }
+  { platform: 'workbuddy-linux-x64-deb', label: 'Debian / Ubuntu', ext: 'deb', version: '', url: '', sha256: '' },
+  { platform: 'workbuddy-linux-x64-rpm', label: 'Fedora / RHEL / openSUSE', ext: 'rpm', version: '', url: '', sha256: '' }
 ];
 
 function esc(s) {
@@ -104,6 +96,11 @@ function copy(text) {
 function render() {
   const box = document.getElementById('downloads');
   box.innerHTML = releases.map(r => {
+    if (!r.url) return `<div class="dl-card">
+      <div class="dl-head">${esc(r.label)} · ${esc(r.ext.toUpperCase())}</div>
+      <div class="dl-btn disabled">暂无官方下载地址</div>
+      <div class="dl-meta">linux-x64 · 需联网从官方更新接口获取</div>
+    </div>`;
     const file = r.url.split('/').pop();
     const check = `echo "${r.sha256}  ${file}" | sha256sum -c -`;
     return `<div class="dl-card">
@@ -121,24 +118,28 @@ function render() {
 }
 
 async function syncLatest() {
-  let changed = false;
+  let ok = 0;
   for (const r of releases) {
     try {
       const res = await fetch('https://www.workbuddy.cn/v2/update?platform=' + r.platform);
       if (!res.ok) continue;
       const j = await res.json();
-      if (j.version === r.version && j.url === r.url) continue;
       if (!/^https:\/\/download\.codebuddy\.cn\//.test(j.url || '')) continue;
       if (!/^[a-f0-9]{64}$/.test(j.sha256hash || '')) continue;
       r.version = j.version;
       r.url = j.url;
       r.sha256 = j.sha256hash;
-      changed = true;
-    } catch (e) { /* 离线时保留内置版本 */ }
+      ok++;
+    } catch (e) { /* 接口不可用时保持无直链状态 */ }
   }
-  if (changed) {
-    render();
-    document.getElementById('status').textContent = '已同步官方最新版本：' + releases[0].version;
+  render();
+  const status = document.getElementById('status');
+  if (ok === releases.length) {
+    status.textContent = '已获取官方最新版本：' + releases[0].version;
+  } else if (ok > 0) {
+    status.textContent = '已获取 ' + ok + '/' + releases.length + ' 个平台的最新版本，其余请刷新页面重试';
+  } else {
+    status.textContent = '无法获取官方更新接口，请检查网络后刷新页面；页面不提供固定直链，避免下载到过期版本';
   }
 }
 
