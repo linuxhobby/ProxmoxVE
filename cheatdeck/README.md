@@ -15,7 +15,7 @@
 | PVE | ~257 条 | `pve-command.html` | qm / pct / pvesm / pveum / pveceph / ZFS / HA 等全分类 |
 | 部署与工具箱 | ~22 条 | `vps-command.html` | 唯一脚本入口、模式、cron、Xray/V2Ray、PVE 运维与注意事项 |
 | WorkBuddy 下载 | — | `workbuddy.html` | deb / rpm 官方直链下载、SHA256 校验、版本自动同步 |
-| 常用 App URL Scheme | 77 条 | `url-scheme.html` | ✅ 使用中 32 条触发词/scheme + 📚 备查 45 条，点击复制 |
+| 常用 App URL Scheme | 77 条 | `url-scheme.html` | ✅ 使用中 32 条 + 📚 未使用中 45 条，分两区展示 |
 
 ## 功能特性
 

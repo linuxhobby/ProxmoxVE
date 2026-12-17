@@ -39,8 +39,13 @@ function render(q) {
   q = (q || '').toLowerCase().trim();
   let html = '';
   let any = false;
+  const parts = [];
 
   data.forEach(section => {
+    const name = section.part || '';
+    let part = parts.find(p => p.name === name);
+    if (!part) { part = { name: name, html: '' }; parts.push(part); }
+
     const items = q
       ? section.items.filter(i =>
           (i.cmd || i.label || '').toLowerCase().includes(q) ||
@@ -51,19 +56,26 @@ function render(q) {
     any = true;
 
     if (section.type === 'info') {
-      html += `<div class="section"><div class="section-title">${esc(section.cat)}</div><div class="info-box">`;
+      part.html += `<div class="section"><div class="section-title">${esc(section.cat)}</div><div class="info-box">`;
       items.forEach(i => {
-        html += `<div class="info-item"><span class="info-label">${esc(i.label || '')}</span><span class="info-text">${esc(i.desc)}</span></div>`;
+        part.html += `<div class="info-item"><span class="info-label">${esc(i.label || '')}</span><span class="info-text">${esc(i.desc)}</span></div>`;
       });
-      html += `</div></div>`;
+      part.html += `</div></div>`;
       return;
     }
 
-    html += `<div class="section"><div class="section-title">${esc(section.cat)}</div><div class="cmd-grid">`;
+    part.html += `<div class="section"><div class="section-title">${esc(section.cat)}</div><div class="cmd-grid">`;
     items.forEach(i => {
-      html += `<div class="cmd-card" title="点击复制命令"><span class="cmd-name clickable" data-cmd="${esc(i.cmd)}">${esc(i.cmd)}</span><span class="cmd-desc">${esc(i.desc)}</span></div>`;
+      part.html += `<div class="cmd-card" title="点击复制命令"><span class="cmd-name clickable" data-cmd="${esc(i.cmd)}">${esc(i.cmd)}</span><span class="cmd-desc">${esc(i.desc)}</span></div>`;
     });
-    html += `</div></div>`;
+    part.html += `</div></div>`;
+  });
+
+  parts.forEach(part => {
+    if (!part.html) return;
+    if (part.name) html += `<div class="part"><h2 class="part-title">${esc(part.name)}</h2>`;
+    html += part.html;
+    if (part.name) html += `</div>`;
   });
 
   if (!any) html = `<div class="no-result">未找到匹配的命令或描述</div>`;

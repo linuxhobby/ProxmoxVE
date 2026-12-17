@@ -7,6 +7,8 @@ h1 { font-size: 24px; font-weight: 600; margin-bottom: 0.25rem; }
 .search-bar { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 12px; margin-bottom: 1.25rem; }
 .search-bar input { border: none; outline: none; font-size: 15px; color: #1f2328; width: 100%; background: transparent; font-family: 'SFMono-Regular', Consolas, ui-monospace, monospace; }
 .search-bar input::placeholder { color: #8c959f; }
+.part { margin-bottom: 1.75rem; }
+.part-title { font-size: 18px; font-weight: 600; margin-bottom: 0.75rem; padding-bottom: 6px; border-bottom: 2px solid #0969da; }
 .section { margin-bottom: 1.5rem; }
 .section-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #656d76; margin-bottom: 8px; }
 .cmd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
