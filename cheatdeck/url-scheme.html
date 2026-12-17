@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<title>常用 App URL Scheme</title>
+<link rel="stylesheet" href="assets/shared.css" />
+</head>
+<body>
+<div class="container">
+  <h1>常用 App URL Scheme</h1>
+  <p class="subtitle">快捷指令 · 扫码跳转速查 · 点击卡片复制完整 scheme</p>
+
+  <div class="search-bar">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="color:#8c959f;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="搜索 scheme、触发词或 App 名（例如 weixin、支付宝、scan）..." id="search" oninput="filter()" />
+  </div>
+
+  <div class="legend">💡 点击任意命令卡片即可复制完整 URL Scheme，实时搜索按 scheme、触发词与 App 名过滤。</div>
+
+  <div id="content"></div>
+
+  <footer>
+    <div class="footer-left">
+      <span>© 2026 <a href="https://github.com/linuxhobby" target="_blank">LINUXHOBBY</a></span>
+      <span>最后更新：2026 年 12 月</span>
+    </div>
+    <div class="footer-right">
+      <span><a href="https://github.com/linuxhobby/ProxmoxVE" target="_blank">ProxmoxVE 仓库</a></span>
+      <span><a href="https://github.com/linuxhobby/ProxmoxVE/tree/main/cheatdeck" target="_blank">CheatDeck 源码</a></span>
+    </div>
+  </footer>
+</div>
+
+<div id="toast" class="copy-toast">已复制到剪贴板</div>
+
+<script>
+const data = [
+  { cat: "🚀 常用 App 扫一扫（直达）", items: [
+    { cmd: "weixin://scanqrcode", desc: "触发词 wechat · 微信" },
+    { cmd: "weixin://scanqrcode", desc: "触发词 wxp:// · 微信" },
+    { cmd: "weixin://scanqrcode", desc: "触发词 weixin · 微信" },
+    { cmd: "weixin://scanqrcode", desc: "触发词 weixin.qq · 微信" },
+    { cmd: "alipays://platformapi/startapp?saId=10000007", desc: "触发词 alipay · 支付宝" },
+    { cmd: "taobao://tb.cn/n/scancode", desc: "触发词 taobao · 淘宝" },
+    { cmd: "xhsdiscover://scan", desc: "触发词 xiaohongshu · 小红书" },
+    { cmd: "bilibili://qrcode", desc: "触发词 bilibili · 哔哩哔哩" },
+    { cmd: "sinaweibo://qrcode", desc: "触发词 weibo · 微博" },
+    { cmd: "snssdk1128://scan", desc: "触发词 amemv · TikTok" },
+    { cmd: "dingtalk://dingtalkclient/page/scan", desc: "触发词 dingtalk · 钉钉" },
+    { cmd: "tim://qrcode/scan_qrcode?version=1&src_type=app", desc: "触发词 txz.qq.com · 腾讯TIM" },
+    { cmd: "openapp.jdmobile://virtual?params=%7B%22category%22:%22jump%22,%22des%22:%22saoasao%22%7D", desc: "触发词 jd · 京东" },
+    { cmd: "iqiyi://mobile/scan", desc: "触发词 iqiyi · 爱奇艺" },
+    { cmd: "zhihu://codereader", desc: "触发词 zhihu · 知乎" },
+    { cmd: "imeituan://www.meituan.com/scanQRCode", desc: "触发词 imeituan · 美团" },
+    { cmd: "wxwork://platformId=wechat&wwact=qrcode", desc: "触发词 wxwork · 企业微信" },
+    { cmd: "feishu://applink.feishu.cn/client/qrcode/main", desc: "触发词 feishu · 飞书" },
+    { cmd: "eleme://code_scanner", desc: "触发词 eleme · 饿了么" },
+    { cmd: "mobike://scanqr", desc: "触发词 mobike · 摩拜单车" },
+  ]},
+
+  { cat: "⚠️ 非直达 / 仅记录", items: [
+    { cmd: "quark://h5.sm.cn/blm/mobile-entry-97/index#", desc: "触发词 quark · 夸克，非直达" },
+    { cmd: "tenvideo://", desc: "触发词 tenvideo · 腾讯视频，非知道" },
+    { cmd: "youku://scan", desc: "触发词 youku · 优酷，非直达" },
+    { cmd: "hellobike://", desc: "触发词 hellobike · 哈啰单车，非直达" },
+    { cmd: "meituanwaimai://", desc: "触发词 meituanwaimai · 美团外卖，非直达" },
+    { cmd: "vipshop://", desc: "触发词 vipshop · 唯品会，非直达" },
+    { cmd: "diditaxi://", desc: "触发词 diditaxi · 滴滴出行，非直达" },
+    { cmd: "fleamarket://", desc: "触发词 fleamarket · 闲鱼，非直达" },
+    { cmd: "aliyundrive://", desc: "触发词 aliyundrive · 阿里云盘，非直达" },
+  ]},
+
+  { cat: "🔗 域名触发 → 微信扫码", items: [
+    { cmd: "weixin://scanqrcode", desc: "触发词 sigbox.xydhanskji.com · 扫码充电，微信" },
+    { cmd: "weixin://scanqrcode", desc: "触发词 mmuu.com · 人民出行，微信" },
+    { cmd: "weixin://scanqrcode", desc: "触发词 didi.cn · 人民出行，微信" },
+  ]},
+
+  { cat: "⚠️ 使用须知", type: "info", items: [
+    { label: "记号", desc: "笔记中用 ≠ 代指 ://，本页已还原为完整 URL Scheme" },
+    { label: "字段", desc: "卡片左侧为 scheme，右侧为触发词与 App 名；点击卡片复制 scheme" },
+    { label: "用途", desc: "快捷指令按 URL 中的关键词匹配触发词，再打开对应 App 的扫码页" },
+    { label: "非直达", desc: "备注「非直达」表示 scheme 不直接落到扫一扫，仅作记录" },
+  ]},
+];
+</script>
+<script src="assets/shared.js"></script>
+</body>
+</html>
