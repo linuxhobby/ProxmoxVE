@@ -10,14 +10,14 @@
 <body>
 <div class="container">
   <h1>常用 App URL Scheme</h1>
-  <p class="subtitle">快捷指令 · 扫码跳转速查 · 点击卡片复制完整 scheme</p>
+  <p class="subtitle">快捷指令 · ✅ 使用中 32 条 / 📚 备查 45 条 · 点击卡片复制完整 scheme</p>
 
   <div class="search-bar">
     <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="color:#8c959f;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
     <input type="text" placeholder="搜索 scheme、触发词或 App 名（例如 weixin、支付宝、scan）..." id="search" oninput="filter()" />
   </div>
 
-  <div class="legend">💡 点击任意命令卡片即可复制完整 URL Scheme，实时搜索按 scheme、触发词与 App 名过滤。</div>
+  <div class="legend">💡 ✅ 使用中为快捷指令已应用的触发词，📚 备查未纳入快捷指令；点击任意卡片复制完整 URL Scheme。</div>
 
   <div id="content"></div>
 
@@ -37,7 +37,7 @@
 
 <script>
 const data = [
-  { cat: "🚀 常用 App 扫一扫（直达）", items: [
+  { cat: "✅ 使用中 · 常用 App 扫一扫（直达）", items: [
     { cmd: "weixin://scanqrcode", desc: "触发词 wechat · 微信" },
     { cmd: "weixin://scanqrcode", desc: "触发词 wxp:// · 微信" },
     { cmd: "weixin://scanqrcode", desc: "触发词 weixin · 微信" },
@@ -60,7 +60,7 @@ const data = [
     { cmd: "mobike://scanqr", desc: "触发词 mobike · 摩拜单车" },
   ]},
 
-  { cat: "⚠️ 非直达 / 仅记录", items: [
+  { cat: "✅ 使用中 · 非直达 / 仅记录", items: [
     { cmd: "quark://h5.sm.cn/blm/mobile-entry-97/index#", desc: "触发词 quark · 夸克，非直达" },
     { cmd: "tenvideo://", desc: "触发词 tenvideo · 腾讯视频，非知道" },
     { cmd: "youku://scan", desc: "触发词 youku · 优酷，非直达" },
@@ -72,17 +72,79 @@ const data = [
     { cmd: "aliyundrive://", desc: "触发词 aliyundrive · 阿里云盘，非直达" },
   ]},
 
-  { cat: "🔗 域名触发 → 微信扫码", items: [
+  { cat: "✅ 使用中 · 域名触发 → 微信扫码", items: [
     { cmd: "weixin://scanqrcode", desc: "触发词 sigbox.xydhanskji.com · 扫码充电，微信" },
     { cmd: "weixin://scanqrcode", desc: "触发词 mmuu.com · 人民出行，微信" },
     { cmd: "weixin://scanqrcode", desc: "触发词 didi.cn · 人民出行，微信" },
   ]},
 
+  { cat: "📚 备查 · 智能扫码差异", items: [
+    { cmd: "alipay://platformapi/startapp?saId=10000007", desc: "备查写法：支付宝扫一扫；使用中区为 alipays://" },
+    { cmd: "openapp.jdmobile://virtual?params={\"category\":\"jump\",\"des\":\"saoasao\"}", desc: "备查写法：京东参数未编码；使用中区为 URL 编码" },
+  ]},
+
+  { cat: "📚 备查 · 支付宝常用", items: [
+    { cmd: "alipay://platformapi/startapp?saId=10000003", desc: "手机充值" },
+    { cmd: "alipay://platformapi/startapp?saId=10000007", desc: "扫一扫" },
+    { cmd: "alipay://platformapi/startapp?appId=20000003", desc: "账单" },
+    { cmd: "alipay://platformapi/startapp?appId=20000014", desc: "银行卡" },
+    { cmd: "alipay://platformapi/startapp?appId=20000019", desc: "余额" },
+    { cmd: "alipay://platformapi/startapp?appId=20000032", desc: "余额宝" },
+    { cmd: "alipay://platformapi/startapp?appId=20000056", desc: "付款" },
+    { cmd: "alipay://platformapi/startapp?saId=20000116", desc: "转账" },
+    { cmd: "alipay://platformapi/startapp?appId=20000123", desc: "收款码" },
+    { cmd: "alipay://platformapi/startapp?appId=20000168", desc: "记账" },
+    { cmd: "alipay://platformapi/startapp?appId=20000193", desc: "生活缴费" },
+    { cmd: "alipay://platformapi/startapp?appId=20000199", desc: "花呗" },
+    { cmd: "alipay://platformapi/startapp?appId=60000002", desc: "蚂蚁森林" },
+  ]},
+
+  { cat: "📚 备查 · 微信与云闪付", items: [
+    { cmd: "weixin://", desc: "打开微信" },
+    { cmd: "weixin://scanqrcode", desc: "微信扫一扫" },
+    { cmd: "wxwork://", desc: "企业微信" },
+    { cmd: "upwallet://rn/rnhtmlridingcode", desc: "云闪付乘车码" },
+    { cmd: "upwallet://pay", desc: "云闪付付款码" },
+    { cmd: "upwallet://native/scanCode", desc: "云闪付扫一扫" },
+  ]},
+
+  { cat: "📚 备查 · 系统 App", items: [
+    { cmd: "itms-apps://", desc: "App Store" },
+    { cmd: "mobilenotes://", desc: "备忘录" },
+    { cmd: "mailto://", desc: "邮件" },
+    { cmd: "maps://", desc: "地图" },
+    { cmd: "tel://12315", desc: "电话" },
+    { cmd: "sms://15011111111", desc: "短信" },
+    { cmd: "calshow://", desc: "日历" },
+    { cmd: "photos-redirect://", desc: "相册" },
+    { cmd: "music://", desc: "音乐" },
+    { cmd: "shortcuts://", desc: "快捷指令" },
+    { cmd: "shoebox://", desc: "钱包" },
+  ]},
+
+  { cat: "📚 备查 · 常用 App 入口", items: [
+    { cmd: "taobao://", desc: "淘宝" },
+    { cmd: "openApp.jdMobile://", desc: "京东" },
+    { cmd: "imeituan://", desc: "美团" },
+    { cmd: "douyin://", desc: "抖音" },
+    { cmd: "videocut://", desc: "剪映" },
+    { cmd: "xhsdiscover://", desc: "小红书" },
+    { cmd: "iosamap://", desc: "高德地图" },
+    { cmd: "baidumap://", desc: "百度地图" },
+    { cmd: "cn.12306://", desc: "12306" },
+    { cmd: "googlechrome://", desc: "Chrome" },
+    { cmd: "quark://", desc: "夸克" },
+    { cmd: "thunder://", desc: "迅雷" },
+    { cmd: "KingsoftOfficeApp://", desc: "WPS" },
+  ]},
+
   { cat: "⚠️ 使用须知", type: "info", items: [
+    { label: "分区", desc: "✅ 使用中为快捷指令已应用的触发词与 scheme；📚 备查未纳入快捷指令，仅作速查" },
     { label: "记号", desc: "笔记中用 ≠ 代指 ://，本页已还原为完整 URL Scheme" },
-    { label: "字段", desc: "卡片左侧为 scheme，右侧为触发词与 App 名；点击卡片复制 scheme" },
+    { label: "字段", desc: "卡片左侧为 scheme，右侧为触发词/功能与 App 名；点击卡片复制 scheme" },
     { label: "用途", desc: "快捷指令按 URL 中的关键词匹配触发词，再打开对应 App 的扫码页" },
     { label: "非直达", desc: "备注「非直达」表示 scheme 不直接落到扫一扫，仅作记录" },
+    { label: "差异", desc: "备查区保留 alipay:// 与京东未编码参数等旧写法，与使用中区写法不同" },
   ]},
 ];
 </script>
