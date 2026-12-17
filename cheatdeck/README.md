@@ -1,4 +1,4 @@
-# 终端锦囊 · CheatDeck
+# 工具速查 · CheatDeck
 
 **在线访问：https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**
 

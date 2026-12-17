@@ -5,7 +5,7 @@
 ```text
 ProxmoxVE/
 ├── README.md
-├── cheatdeck/                 终端锦囊：Hermes / Tailscale / PVE / 部署与工具箱 / WorkBuddy 下载 / URL Scheme / Docker
+├── cheatdeck/                 工具速查：Hermes / Tailscale / PVE / 部署与工具箱 / WorkBuddy 下载 / URL Scheme / Docker
 ├── docs/                      运维文档
 │   ├── pve-ops.md             PVE 运维、订阅弹窗、配置备份与恢复
 │   ├── debian-docker.md       Debian 13 换源、Docker 安装、compose 用法
@@ -18,7 +18,7 @@ ProxmoxVE/
     └── compose.yml            Tailscale / NewsNow / DOS 游戏（profiles）
 ```
 
-## 终端锦囊 CheatDeck
+## 工具速查 CheatDeck
 
 - 源码：[`cheatdeck/`](cheatdeck/)
 - 线上：https://linuxhobby.github.io/ProxmoxVE/cheatdeck/
