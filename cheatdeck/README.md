@@ -16,6 +16,7 @@
 | 部署与工具箱 | ~22 条 | `vps-command.html` | 唯一脚本入口、模式、cron、Xray/V2Ray、PVE 运维与注意事项 |
 | WorkBuddy 下载 | — | `workbuddy.html` | deb / rpm 官方直链下载、SHA256 校验、版本自动同步 |
 | 常用 App URL Scheme | 77 条 | `url-scheme.html` | ✅ 使用中 32 条 + 📚 未使用中 45 条，分两区展示 |
+| Docker | 31 条 | `docker-command.html` | 镜像、容器、数据卷、网络、Compose、清理与常用参数 |
 
 ## 功能特性
 
@@ -58,8 +59,9 @@ python3 -m http.server 8000 --directory cheatdeck
 
 ```
 ProxmoxVE/cheatdeck/
-├── index.html                  # 标签页首页（Hermes / Tailscale / PVE / 部署与工具箱 / WorkBuddy / URL Scheme）
+├── index.html                  # 标签页首页（Hermes / Tailscale / PVE / 部署与工具箱 / WorkBuddy / URL Scheme / Docker）
 ├── hermes-command.html         # Hermes Agent 指令速查
+├── docker-command.html         # Docker 命令速查
 ├── tailscale-command.html      # Tailscale CLI 命令速查
 ├── pve-command.html            # Proxmox VE 命令速查
 ├── vps-command.html            # 部署与工具箱速查

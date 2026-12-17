@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<title>Docker 命令速查</title>
+<link rel="stylesheet" href="assets/shared.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Docker 命令速查</h1>
+  <p class="subtitle">镜像 / 容器 / 数据卷 / 网络 / Compose / 清理 · 点击卡片复制命令</p>
+
+  <div class="search-bar">
+    <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="color:#8c959f;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <input type="text" placeholder="搜索命令或说明（例如 prune、compose、logs）..." id="search" oninput="filter()" />
+  </div>
+
+  <div class="legend">💡 点击任意命令卡片即可复制完整命令，实时搜索按命令与说明过滤。</div>
+
+  <div id="content"></div>
+
+  <footer>
+    <div class="footer-left">
+      <span>© 2026 <a href="https://github.com/linuxhobby" target="_blank">LINUXHOBBY</a></span>
+      <span>最后更新：2026 年 12 月</span>
+    </div>
+    <div class="footer-right">
+      <span><a href="https://github.com/linuxhobby/ProxmoxVE" target="_blank">ProxmoxVE 仓库</a></span>
+      <span><a href="https://docs.docker.com/reference/cli/docker/" target="_blank">Docker CLI 参考</a></span>
+    </div>
+  </footer>
+</div>
+
+<div id="toast" class="copy-toast">已复制到剪贴板</div>
+
+<script>
+const data = [
+  { cat: "🐳 镜像管理", items: [
+    { cmd: "docker pull <image>:<tag>", desc: "拉取镜像" },
+    { cmd: "docker images", desc: "查看本地镜像" },
+    { cmd: "docker search <keyword>", desc: "搜索镜像" },
+    { cmd: "docker rmi <image>", desc: "删除镜像" },
+    { cmd: "docker image prune", desc: "清理无用镜像" },
+  ]},
+
+  { cat: "📦 容器管理", items: [
+    { cmd: "docker run -d --name <name> -p <host-port>:<container-port> <image>", desc: "运行容器" },
+    { cmd: "docker ps", desc: "查看运行中容器" },
+    { cmd: "docker ps -a", desc: "查看所有容器" },
+    { cmd: "docker stop <container>", desc: "停止容器" },
+    { cmd: "docker start <container>", desc: "启动容器" },
+    { cmd: "docker restart <container>", desc: "重启容器" },
+    { cmd: "docker rm <container>", desc: "删除容器" },
+    { cmd: "docker exec -it <container> /bin/bash", desc: "进入容器" },
+    { cmd: "docker logs <container>", desc: "查看容器日志" },
+    { cmd: "docker logs -f <container>", desc: "实时查看日志" },
+  ]},
+
+  { cat: "💾 数据卷", items: [
+    { cmd: "docker volume create <name>", desc: "创建数据卷" },
+    { cmd: "docker volume ls", desc: "查看数据卷" },
+    { cmd: "docker volume rm <name>", desc: "删除数据卷" },
+    { cmd: "docker run -d -v <host-path>:<container-path> <image>", desc: "挂载数据卷运行容器" },
+  ]},
+
+  { cat: "🌐 网络", items: [
+    { cmd: "docker network ls", desc: "查看网络" },
+    { cmd: "docker network create <name>", desc: "创建网络" },
+    { cmd: "docker network connect <network> <container>", desc: "将容器加入网络" },
+    { cmd: "docker network disconnect <network> <container>", desc: "断开网络" },
+  ]},
+
+  { cat: "🧩 Docker Compose", items: [
+    { cmd: "docker-compose up -d", desc: "启动服务" },
+    { cmd: "docker-compose down", desc: "停止服务" },
+    { cmd: "docker-compose ps", desc: "查看服务状态" },
+    { cmd: "docker-compose logs -f", desc: "查看日志" },
+    { cmd: "docker-compose up -d --build", desc: "重建服务" },
+  ]},
+
+  { cat: "🧹 清理", items: [
+    { cmd: "docker system prune", desc: "清理所有未使用的资源" },
+    { cmd: "docker system prune -a --volumes", desc: "清理所有未使用的资源（包括数据卷）" },
+    { cmd: "docker system df", desc: "查看磁盘使用" },
+  ]},
+
+  { cat: "⚠️ 常用参数", type: "info", items: [
+    { label: "-d", desc: "后台运行" },
+    { label: "-it", desc: "交互模式" },
+    { label: "-p", desc: "端口映射" },
+    { label: "-v", desc: "数据卷挂载" },
+    { label: "-e", desc: "环境变量" },
+    { label: "--name", desc: "容器名称" },
+    { label: "--restart", desc: "重启策略" },
+    { label: "--network", desc: "指定网络" },
+  ]},
+
+  { cat: "⚠️ 使用须知", type: "info", items: [
+    { label: "占位符", desc: "命令中的 <image>、<container>、<name> 等为占位符，使用前替换为实际值" },
+    { label: "复制", desc: "点击任意命令卡片复制完整命令；输入框可按命令与说明实时过滤" },
+    { label: "Compose", desc: "笔记沿用 docker-compose 写法；新版 Docker 可用 docker compose 子命令" },
+  ]},
+];
+</script>
+<script src="assets/shared.js"></script>
+</body>
+</html>
