@@ -2,7 +2,7 @@
 
 **在线访问：https://linuxhobby.github.io/ProxmoxVE/cheatdeck/**
 
-一组命令速查单页（Cheat Sheet），覆盖 Hermes Agent、Tailscale、Proxmox VE、部署与工具箱四个场景。标签页切换，随时速查。
+一组命令速查单页（Cheat Sheet），覆盖 Hermes Agent、Tailscale、Proxmox VE、部署与工具箱等场景，并提供 WorkBuddy Linux 官方下载页。标签页切换，随时速查。
 
 纯原生 HTML/CSS/JS，零外部依赖，离线可用。
 
@@ -14,12 +14,14 @@
 | Tailscale | ~76 条 | `tailscale-command.html` | 连接、诊断、Funnel/Serve、Lock、Debug 等全量命令 |
 | PVE | ~257 条 | `pve-command.html` | qm / pct / pvesm / pveum / pveceph / ZFS / HA 等全分类 |
 | 部署与工具箱 | ~22 条 | `vps-command.html` | 唯一脚本入口、模式、cron、Xray/V2Ray、PVE 运维与注意事项 |
+| WorkBuddy 下载 | — | `workbuddy.html` | deb / rpm 官方直链下载、SHA256 校验、版本自动同步 |
 
 ## 功能特性
 
 - **标签页切换** — `index.html` 一个页面内切换全部速查表，支持 `#hash` 直达（如 `index.html#pve`）
 - **实时搜索** — 输入即过滤，匹配命令名 + 描述
 - **整卡复制** — 点击任意命令卡片，复制完整命令到剪贴板
+- **官方下载** — `workbuddy.html` 点击按钮即下载官方 deb / rpm，联网时同步最新版本号与 SHA256，离线使用内置版本
 - **键盘快捷键** — 按 `/` 快速聚焦搜索框，`Esc` 退出
 - **深色模式** — 自动跟随系统 `prefers-color-scheme`
 - **统一外观** — 全站共用 `assets/shared.css` + `assets/shared.js`，含 SVG logo 与 favicon
@@ -55,11 +57,12 @@ python3 -m http.server 8000 --directory cheatdeck
 
 ```
 ProxmoxVE/cheatdeck/
-├── index.html                  # 标签页首页（Hermes / Tailscale / PVE / 部署与工具箱）
+├── index.html                  # 标签页首页（Hermes / Tailscale / PVE / 部署与工具箱 / WorkBuddy）
 ├── hermes-command.html         # Hermes Agent 指令速查
 ├── tailscale-command.html      # Tailscale CLI 命令速查
 ├── pve-command.html            # Proxmox VE 命令速查
 ├── vps-command.html            # 部署与工具箱速查
+├── workbuddy.html               # WorkBuddy Linux 官方下载
 ├── assets/
 │   ├── shared.css              # 全站统一样式
 │   ├── shared.js               # 全站渲染/搜索/复制逻辑
